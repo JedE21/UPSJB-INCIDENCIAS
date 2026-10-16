@@ -24,6 +24,7 @@ import { createClient } from "@/lib/supabase/server";
 import { exigirAdminConPermiso } from "@/lib/admin/guardia";
 import { supabaseUrl } from "@/lib/supabase/env";
 import type { EstadoAccionAdmin } from "@/lib/admin/acciones";
+import type { Session } from "@supabase/supabase-js";
 
 /** URL de la Edge Function (proyecto Supabase; sin secretos en el paquete). */
 const URL_FUNCION = `${supabaseUrl()}/functions/v1/crear-usuario`;
@@ -41,45 +42,67 @@ export interface DatosNuevoUsuario {
 }
 
 /**
- * Extrae el access_token de sesión de las cookies del request actual.
- * Las cookies de @supabase/ssr son JSON con forma { access_token, ... }
- * en claves tipo "sb-<ref>-auth-token" (y fragmentos numerados rotos).
+ * Extrae el access_token de sesión del request actual.
+ *
+ * Camino principal: `supabase.auth.getSession()` del cliente SSR, que lee y
+ * decodifica SUS PROPIOS cookies (formato `base64-<b64url>` y fragmentos
+ * `sb-<ref>-auth-token.<n>`) sin frágil parsing a mano. (Pase 1 del bug
+ * «vuelve a iniciar sesión» al crear usuario: el parser manual no entendía
+ * el prefijo `base64-` que @supabase/ssr v≥0.7 siempre escribe.)
+ *
+ * Fallback: parser manual defensivo (JSON plano, base64- y fragmentos),
+ * por si el storage del cliente no expone la sesión en algún runtime.
  */
+function valorASesion(valor: string): Session | null {
+  try {
+    const json = valor.startsWith("base64-")
+      ? JSON.parse(Buffer.from(valor.slice("base64-".length).replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"))
+      : JSON.parse(valor);
+    return typeof json === "object" && json !== null ? (json as Session) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function tokenDeSesionActual(): Promise<string | null> {
+  // 1) Sesión vía cliente SSR (decodifica base64-/chunks/refresh por sí mismo).
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.access_token) return data.session.access_token;
+  } catch {
+    // sin sesión utilizable en el storage del cliente → probar el cookie crudo
+  }
+
+  // 2) Fallback: cookies crudos del request.
   const { cookies } = await import("next/headers");
   const cookieStore = await cookies();
   const todas = cookieStore.getAll();
 
-  // 1) Cookie completa (caso normal): JSON con access_token.
+  // Cookie completa (sin sufijo numérico) o base para los fragmentos.
   const completa = todas.find((c) => c.name.includes("auth-token") && !/-\d+$/.test(c.name));
-  if (completa) {
-    try {
-      const json = JSON.parse(completa.value) as { access_token?: string };
-      if (json.access_token) return json.access_token;
-    } catch {
-      // formato inesperado; probar fragmentos
-    }
-  }
-
-  // 2) Cookie partida en fragmentos (valor grande): recorrer -fragment0.
   const base = completa
     ? completa.name
     : (todas.find((c) => /auth-token-\d+$/.test(c.name))?.name.split(/-\d+$/)[0] ?? null);
-  if (!base) return null;
+  if (completa) {
+    const json = valorASesion(completa.value);
+    if (json?.access_token) return json.access_token;
+  }
 
-  let ensamblado = "";
-  for (let i = 0; ; i++) {
-    const frag = cookieStore.get(`${base}-${i}`);
-    if (!frag) break;
-    ensamblado += frag.value;
+  // Cookie partida en fragmentos (valor grande): recorrer -0, -1, …
+  if (base) {
+    let ensamblado = "";
+    for (let i = 0; ; i++) {
+      const frag = cookieStore.get(`${base}-${i}`);
+      if (!frag) break;
+      ensamblado += frag.value;
+    }
+    if (ensamblado) {
+      const json = valorASesion(ensamblado);
+      if (json?.access_token) return json.access_token;
+    }
   }
-  if (!ensamblado) return null;
-  try {
-    const json = JSON.parse(ensamblado) as { access_token?: string };
-    return json.access_token ?? null;
-  } catch {
-    return null;
-  }
+  return null;
 }
 
 /**
