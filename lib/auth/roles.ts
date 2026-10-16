@@ -19,7 +19,6 @@ export type Panel = "usuario" | "tecnico" | "coordinador" | "admin";
 export type RoleName =
   | "ADMINISTRADOR"
   | "COORDINADOR"
-  | "SUPERVISOR"
   | "TECNICO"
   | "DOCENTE"
   | "ADMINISTRATIVO"
@@ -32,7 +31,6 @@ export type RoleName =
 export const ROLE_HIERARCHY: readonly RoleName[] = [
   "ADMINISTRADOR",
   "COORDINADOR",
-  "SUPERVISOR",
   "TECNICO",
   "DOCENTE",
   "ADMINISTRATIVO",
@@ -43,7 +41,6 @@ export const ROLE_HIERARCHY: readonly RoleName[] = [
 export const ROLE_TO_PANEL: Record<RoleName, Panel> = {
   ADMINISTRADOR: "admin",
   COORDINADOR: "coordinador",
-  SUPERVISOR: "coordinador",
   TECNICO: "tecnico",
   DOCENTE: "usuario",
   ADMINISTRATIVO: "usuario",

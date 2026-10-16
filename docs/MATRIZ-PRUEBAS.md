@@ -37,7 +37,6 @@ Estado de ejecución al cierre de esta fase:
 | S2 | Técnico: flujo solo con asignación activa | EJ + SQL | RPC 0014 `tengo_asignacion_activa`; supabase/pruebas_sla.sql |
 | S3 | Coordinador: solo su área vigente | EJ (policies) | `soy_coordinador_de_area` en select/update |
 | S4 | Admin según permisos (matriz) | EJ + MAN | `exigirAdminConPermiso` + p_*_admin; probar CRUD con/sin permiso |
-| S5 | Supervisor (solo lectura reportes) | EJ (policies) | `SUPERVISOR + ver_reportes` en select de incidencias; sin UI propia [VI] |
 | S6 | QR inexistente → 404 amigable | EJ (estático) | `/r/NOEXISTE-9999` → PantallaNoEncontrado (mismo contrato para formato inválido) |
 | S7 | QR deshabilitado / ambiente o sede inactivos → 410 | EJ (estático) | `disponible=false` → PantallaDeshabilitado |
 | S8 | Usuario sin permiso no reporta | EJ (policies) | p_incidencias_insert exige perfil activo + crear_incidencia |
@@ -93,7 +92,6 @@ Estado de ejecución al cierre de esta fase:
 | 5. Técnico | Dashboard, aceptar, cambiar estado, en espera, diagnóstico, resolver, SLA | F9, F11, F12, F14 |
 | 6. Coordinador | Derivar, asignar, gestionar área vigente | F8, F10 |
 | 7. Administrador | Configuración, reglas, SLA, reportes, CSV, auditoría, QR, usuarios | F15, F16, S4, S17 |
-| 8. Supervisor | Solo lectura de reportes con `ver_reportes` (cuando se use) | S5 |
 
 ## 6. Casos negativos (resumen ejecutable)
 

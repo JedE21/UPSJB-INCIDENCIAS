@@ -411,7 +411,7 @@ Detalle tabla por tabla (Opción A, 58 tablas). Abreviaturas: **PK** primaria ·
 | Campo | Tipo | Restricciones | Descripción |
 |---|---|---|---|
 | id | uuid | **PK** | |
-| nombre | text | NOT NULL, **UQ** | `ADMINISTRADOR`, `COORDINADOR`, `TECNICO`, `DOCENTE`, `ESTUDIANTE`, `ADMINISTRATIVO`, `SUPERVISOR` (semilla `[VI]`) |
+| nombre | text | NOT NULL, **UQ** | `ADMINISTRADOR`, `COORDINADOR`, `TECNICO`, `DOCENTE`, `ESTUDIANTE`, `ADMINISTRATIVO` (semilla 0005; el rol `SUPERVISOR` fue eliminado por decisión institucional en la migración 0023) |
 | descripcion | text | NULL | |
 | activo | boolean | NOT NULL, DEF `true` | |
 | creado_en / actualizado_en | timestamptz | NOT NULL, DEF `now()` | |
@@ -1216,7 +1216,7 @@ erDiagram
 5. **Formatos de códigos institucionales**: `codigo_usuario`, `codigo_tecnico`, `codigo_interno` de equipos.
 6. **Nomenclatura de ambientes** y codificación de pabellones/aulas de Ica (`B-104`, …) para la semilla.
 7. **Dominio de producción** para las URLs de QR (antes de imprimir — riesgo R6 del plan de arquitectura).
-8. **Rol SUPERVISOR**: ¿rol real o se confunde con COORDINADOR? (el Plan lo lista en §11.2 pero no define permisos propios).
+8. **~~Rol SUPERVISOR~~** → **RESUELTO — rol SUPERVISOR eliminado (migración 0023)**: se confirmó que se confundía con COORDINADOR (quien ya cubre la lectura de reportes con `ver_reportes` y la supervisión por sede/área) y que nunca tendría permisos ni UI propios en un sistema exclusivo de TI. La semilla 0005 sigue registrándolo como historia; la migración 0023 lo elimina de BD y reajusta la jerarquía del JWT y la policy `p_incidencias_select`. Si la institución llegara a necesitar una figura de supervisión central sin operar tickets (vicerrectorado, auditoría interna), se creará un **rol nuevo y bien definido** (p. ej. `AUDITOR` con `ver_reportes` + `ver_auditoria`), no se resucitará SUPERVISOR.
 9. **Retención de datos**: lecturas QR, auditoría, notificaciones (propuesta: 12/24 meses).
 10. **Escala de encuesta** 1–5 y texto de la pregunta (Plan §21 solo dice "calificación").
 11. **Dominio de correos** institucionales válido para auth (`@upsjb.edu.pe` u otros).

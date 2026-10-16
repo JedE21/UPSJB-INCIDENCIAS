@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Perfil · Coordinador" };
 export default async function CoordinadorPerfilPage() {
   const sesion = await getSesionObligatoria();
 
-  if (!sesion.roles.includes("COORDINADOR") && !sesion.roles.includes("SUPERVISOR")) {
+  if (!sesion.roles.includes("COORDINADOR")) {
     redirect("/perfil");
   }
 

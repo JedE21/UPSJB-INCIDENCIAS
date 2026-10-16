@@ -15,7 +15,7 @@ import {
 export async function GET(request: NextRequest) {
   // Autorización: admin, coordinador o permiso ver_reportes (misma matriz
   // que la RPC indicadores_analiticos). Igual que en la BD: administrador
-  // o coordinador por rol, supervisor por permiso.
+  // o coordinador por rol o permiso ver_reportes.
   const sesion = await getSesion();
   const esRol = Boolean(
     sesion &&

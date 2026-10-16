@@ -335,7 +335,7 @@ Incluye:
 5. **Sin verificación global de RLS** → check que falla la migración si cualquier tabla public.* queda sin `row security` activado.
 
 **Verificado sin hallazgos (correcto de origen):**
-- RLS por rol: estudiante/usuario ve solo sus incidencias (p_incidencias_select); técnico activo ve el flujo operativo; coordinador solo su área vigente (soy_coordinador_de_area); admin/supervisor con permisos; UPDATE del dueño limitado a confirmar cierre (congelando descripción/prioridad/ambiente/tipo); **DELETE de incidencias: nadie** (sin policy; la app no llama .delete() a incidencias en ningún punto).
+- RLS por rol: estudiante/usuario ve solo sus incidencias (p_incidencias_select); técnico activo ve el flujo operativo; coordinador solo su área vigente (soy_coordinador_de_area); admin con permisos; UPDATE del dueño limitado a confirmar cierre (congelando descripción/prioridad/ambiente/tipo); **DELETE de incidencias: nadie** (sin policy; la app no llama .delete() a incidencias en ningún punto).
 - Rutas protegidas en tres capas: proxy (redirección por panel) + guards de layout (getUser + panel) + RLS final en BD.
 - Server/client boundaries: toda operación privilegiada en Server Actions/RPC; el cliente solo envía identificadores validados (UUID/regex) — nunca paths de Storage, ids de usuario ni estados.
 - Variables de entorno: solo NEXT_PUBLIC_SUPABASE_URL/ANON_KEY y NEXT_PUBLIC_SITE_URL en el bundle; **service_role no existe en el código** (documentado como prohibición); .env.example sin valores reales.
@@ -379,7 +379,7 @@ Mejoras aplicadas:
 
 Entregables:
 
-- [x] **Matriz completa** en `docs/MATRIZ-PRUEBAS.md`: 18 pruebas funcionales, 22 de seguridad, 9 de interfaz, 7 de rendimiento, cobertura por usuario (público, estudiante, docente, administrativo, técnico, coordinador, administrador, supervisor) y los 14 casos negativos exigidos, cada uno con su estado de ejecución y cómo reproducirlo.
+- [x] **Matriz completa** en `docs/MATRIZ-PRUEBAS.md`: 18 pruebas funcionales, 22 de seguridad, 9 de interfaz, 7 de rendimiento, cobertura por usuario (público, estudiante, docente, administrativo, técnico, coordinador, administrador) y los 14 casos negativos exigidos, cada uno con su estado de ejecución y cómo reproducirlo.
 - [x] **Pruebas unitarias ejecutables** `tests/pruebas_unitarias.mjs` (node, sin dependencias): 35 pruebas de lógica pura — códigos QR, códigos INC, UUIDs (anti-IDOR), parseo de filtros, anti open-redirect, escapado CSV (anti-fórmula), extensiones/tamaños de evidencias, formato SLA. **35/35 PASS**.
 - [x] **Pruebas SQL** ya listas de fases previas: `supabase/pruebas_sla.sql`, `supabase/pruebas_notificaciones.sql`, `supabase/pruebas_reportes.sql`, `supabase/pruebas_auditoria.sql`.
 
@@ -427,6 +427,24 @@ Verificado sin cambios necesarios:
 Riesgos pendientes: medir tiempos reales con volumen (RPCs ya límitadas); `robots.ts` depende de que el dominio final no requiera reglas extra; el chunk de Recharts sigue descargándose en la primera visita a /admin/reportes (lazy, no eliminado).
 
 **Resultado:** `npx tsc --noEmit` ✓ · `npm run build` ✓ (60/60 páginas; ruta /admin/reportes dynamic ƒ) · unitarias 35/35 ✓ · **sin deploy**.
+
+---
+
+## FASE 15 — Mantenimiento del modelo de roles: eliminación de SUPERVISOR ✅ (migración 0023 pendiente de aplicar en Supabase)
+
+**Decisión institucional:** eliminar por completo el rol **SUPERVISOR** (migración `supabase/migrations/0023_eliminar_rol_supervisor.sql`).
+
+**Por qué (verificado en el repo):** no tenía permisos propios definidos (solo los 4 básicos de usuario, marcados [VI] en la semilla 0005), ningún usuario real lo tenía (el seed demo lo excluye), no poseía pantalla/UI propia y su única función (lectura de reportes con `ver_reportes`) ya la cumple el **COORDINADOR** — el TI de cada sede. En un sistema exclusivo de TI no existe la figura que lo justifique. Nota: si en el futuro se necesita una figura de supervisión central sin operar tickets (vicerrectorado, auditoría interna), se creará un rol nuevo y bien definido (p. ej. `AUDITOR` con `ver_reportes` + `ver_auditoria`), nunca se resucitará SUPERVISOR.
+
+**Qué hace la migración 0023 (idempotente; NO edita 0005/0007/0010 ya aplicadas):**
+1. `delete from public.roles where nombre = 'SUPERVISOR'` (el ON DELETE CASCADE de `roles_permisos` y `usuarios_roles` limpia dependencias).
+2. Redefine `custom_access_token_hook(jsonb)` y `sincronizar_roles_auth(uuid)` (cuerpo de 0010) **sin** el `when 'SUPERVISOR' then 3`; jerarquía resultante: ADMINISTRADOR=1, COORDINADOR=2, TECNICO=3, DOCENTE=4, ADMINISTRATIVO=5, ESTUDIANTE=6, else 7.
+3. Recrea la policy `p_incidencias_select` sobre `incidencias` (base exacta 0007) sin la condición `tiene_rol('SUPERVISOR') and tiene_permiso('ver_reportes')` — la lectura queda cubierta por dueño, técnico activo, coordinador de área vigente y administrador.
+4. Verificación final: falla si quedara algún registro del rol, si faltara alguna función o si `p_incidencias_select` no quedó recreada.
+
+**Cambios en el código:** `lib/auth/roles.ts` (RoleName/ROLE_HIERARCHY/ROLE_TO_PANEL sin SUPERVISOR; el orden de jerarquía coincide con el CASE nuevo), guard del panel coordinador y perfil reducidos a solo `COORDINADOR`, comentarios ajustados en la exportación CSV y consultas de incidencias, matriz de pruebas sin la fila S5 ni la cobertura 8, y espejo del script combinado `aplicar_migraciones_supabase.sql` anexado.
+
+**Pendiente del usuario:** aplicar 0023 en Supabase (Dashboard SQL Editor o `supabase db push`) y, si existiera algún usuario con SUPERVISOR asignado en producción (no lo hay en los seeds), re-autenticarlo (`supabase.auth.refreshSession()`) para refrescar el JWT con el claim `roles` reajustado.
 
 ---
 

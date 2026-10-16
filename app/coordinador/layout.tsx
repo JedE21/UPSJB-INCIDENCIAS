@@ -5,7 +5,7 @@ import { PANEL_PERFIL } from "@/lib/auth/roles";
 
 /**
  * Panel del COORDINADOR.
- * Guard (servidor): exige sesión y rol COORDINADOR o SUPERVISOR; si no, redirige.
+ * Guard (servidor): exige sesión y rol COORDINADOR; si no, redirige.
  */
 export default async function CoordinadorLayout({
   children,

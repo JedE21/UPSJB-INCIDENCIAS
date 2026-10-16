@@ -5,8 +5,8 @@
  * usuario: RLS (0007) decide qué filas son visibles. Nunca service-role.
  *
  * Visibilidad según RLS:
- *   · `incidencias`          → dueño, técnico activo, coordinador de área, admin,
- *                              supervisor (p_incidencias_select).
+ *   · `incidencias`          → dueño, técnico activo, coordinador de área, admin
+ *                              (p_incidencias_select).
  *   · `incidencia_historial` → dueño, técnico asignado, admin.
  *   · `incidencia_adjuntos` / `_comentarios` → dueño, técnico asignado, admin.
  *   · `incidencia_asignaciones` → dueño, técnico, admin (p_asignaciones_select).
