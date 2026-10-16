@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils";
  * Select nativo estilizado (mismos tokens que <Input />).
  * Se usa el <select> del navegador por accesibilidad y cero dependencias;
  * los <option> se pasan como children.
+ *
+ * Trigger profesional: superficie sólida, hover marcado, y un "chip" de
+ * chevron con separador a la derecha (misma silueta que un combobox nativo
+ * de escritorio) — sin perder la altura h-9 y el radio compacto base.
  */
 function Select({ className, children, ...props }: React.ComponentProps<"select">) {
   return (
@@ -13,7 +17,8 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
       <select
         data-slot="select"
         className={cn(
-          "border-input flex h-9 w-full appearance-none items-center rounded-md border bg-transparent pl-3 pr-9 text-base shadow-xs transition-[color,box-shadow] outline-none md:text-sm",
+          "border-input bg-background flex h-9 w-full appearance-none items-center rounded-md border pl-3 pr-10 text-base shadow-xs transition-[color,border-color,box-shadow] outline-none md:text-sm",
+          "hover:border-ring/50 hover:bg-accent/30",
           "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
           "aria-invalid:ring-destructive/20 aria-invalid:border-destructive",
           "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
@@ -23,10 +28,14 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
       >
         {children}
       </select>
-      <ChevronDown
-        className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+
+      {/* Chip de chevron: separador fino + área táctil estable, siempre alineado. */}
+      <span
         aria-hidden
-      />
+        className="pointer-events-none absolute inset-y-0.5 right-0.5 flex w-8 items-center justify-center rounded-r-md border-l border-border/60 bg-muted/40"
+      >
+        <ChevronDown className="size-3.5 shrink-0 text-muted-foreground/80" />
+      </span>
     </div>
   );
 }

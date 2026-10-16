@@ -3,8 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BellOff,
+  ChevronDown,
   CircleCheck,
   FileSearch,
   Loader2,
@@ -16,6 +18,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/incidencias/badges";
 import { useToast } from "@/components/ui/toast";
 import { fechaHora } from "@/lib/fechas";
+import { cn } from "@/lib/utils";
 import { useNotificacionesRealtime } from "@/lib/notificaciones/realtime";
 import {
   marcarNotificacionLeida,
@@ -45,6 +48,7 @@ export function CentroNotificaciones({
   const { noLeidas, ponerTodoLeido } = useNotificacionesRealtime();
   const [ocupado, setOcupado] = React.useState<string | null>(null);
   const [mostrarPreferencias, setMostrarPreferencias] = React.useState(false);
+  const reduceMotion = useReducedMotion();
 
   const sinLeerLocal = notificaciones.filter((n) => !n.leida_en).length;
 
@@ -99,13 +103,20 @@ export function CentroNotificaciones({
         </p>
         <div className="flex items-center gap-2">
           <Button
-            variant="ghost"
+            variant={mostrarPreferencias ? "outline" : "ghost"}
             size="sm"
             onClick={() => setMostrarPreferencias((v) => !v)}
             aria-expanded={mostrarPreferencias}
           >
             <Settings2 aria-hidden />
             Preferencias
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                "size-3.5 text-muted-foreground transition-transform duration-200",
+                mostrarPreferencias && "rotate-180"
+              )}
+            />
           </Button>
           {pendientes > 0 ? (
             <Button variant="outline" size="sm" onClick={alMarcarTodas} disabled={ocupado !== null}>
@@ -116,7 +127,15 @@ export function CentroNotificaciones({
         </div>
       </div>
 
-      {mostrarPreferencias ? (
+      <AnimatePresence initial={false}>
+        {mostrarPreferencias ? (
+        <motion.div
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="overflow-hidden"
+        >
         <Card>
           <CardContent className="px-4 py-4">
             <p className="text-sm font-medium">Qué quieres recibir</p>
@@ -149,7 +168,9 @@ export function CentroNotificaciones({
             </ul>
           </CardContent>
         </Card>
-      ) : null}
+        </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {notificaciones.length === 0 ? (
         <EmptyState

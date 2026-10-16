@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MenuUsuario } from "@/components/auth/menu-usuario";
@@ -19,6 +20,7 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -81,11 +83,17 @@ export function SiteHeader({
         </Button>
       </div>
 
-      {open && (
-        <nav
-          className="border-t bg-background px-seguro pb-seguro pt-3 md:hidden"
+      <AnimatePresence>
+        {open && (
+        <motion.nav
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="overflow-hidden border-t bg-background shadow-lg shadow-black/5 md:hidden"
           aria-label="Navegación principal móvil"
         >
+          <div className="px-seguro pb-seguro pt-3">
           <ul className="flex flex-col gap-1">
             {publicNav.map((item) => {
               const active = item.exact
@@ -128,8 +136,10 @@ export function SiteHeader({
               )}
             </li>
           </ul>
-        </nav>
-      )}
+          </div>
+        </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
