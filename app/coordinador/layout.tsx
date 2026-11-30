@@ -1,4 +1,5 @@
 import { PanelShell } from "@/components/layout/panel-shell";
+import { PuertaRealtime } from "@/components/notificaciones/puerta-realtime";
 import { exigirPanel } from "@/lib/auth/session";
 import { nombreCompleto } from "@/lib/auth/types";
 import { PANEL_PERFIL } from "@/lib/auth/roles";
@@ -13,15 +14,19 @@ export default async function CoordinadorLayout({
   const sesion = await exigirPanel("coordinador");
 
   return (
-    <PanelShell
-      context="coordinador"
-      sesion={{
-        nombre: nombreCompleto(sesion.perfil),
-        rol: sesion.roles[0] ?? "—",
-        rutaPerfil: PANEL_PERFIL.coordinador,
-      }}
-    >
-      {children}
-    </PanelShell>
+    <PuertaRealtime
+      habilitado={Boolean(sesion)}
+      usuarioId={sesion.usuarioId}
+      rutasRefresco={["/notificaciones", "/coordinador"]}>
+      <PanelShell
+        context="coordinador"
+        sesion={{
+          nombre: nombreCompleto(sesion.perfil),
+          rol: sesion.roles[0] ?? "—",
+          rutaPerfil: PANEL_PERFIL.coordinador,
+        }}>
+        {children}
+      </PanelShell>
+    </PuertaRealtime>
   );
 }

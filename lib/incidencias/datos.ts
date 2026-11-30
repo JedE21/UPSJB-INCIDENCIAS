@@ -603,19 +603,25 @@ export interface KpisTecnico {
 }
 
 /**
- * Incidencias ASIGNADAS al técnico autenticado (asignación activa).
- * El JOIN con tecnnicos filtra por perfil; RLS de incidencias (técnico activo)
- * también autoriza la lectura.Orden: más recientes primero.
+ * LISTA DE INCIDENCIAS ASIGNADAS al técnico autenticado (Fase 8).
+ * CORREGIDO: ahora filtra explícitamente por tecnico_id del usuario actual
+ * para evitar mostrar asignaciones de otros técnicos cuando RLS no filtra correctamente.
  */
+import { getSesion } from "@/lib/auth/session";
+
 export const listarIncidenciasAsignadas = cache(async (): Promise<IncidenciaAsignada[]> => {
   const supabase = await createClient();
+  const sesion = await getSesion();
+  
+  // CORREGIDO: filtrar explícitamente por tecnico_id del usuario actual
   const { data, error } = await supabase
     .from("incidencia_asignaciones")
     .select(
-      `id, aceptado_en,
+      `id, aceptado_en, tecnico_id,
        incidencias (${SELECT_INCIDENCIA})`
     )
     .eq("activa", true)
+    .eq("tecnico_id", sesion?.perfil?.id ?? "")
     .order("asignado_en", { ascending: false })
     .limit(100);
 
@@ -648,6 +654,67 @@ export async function obtenerKpisTecnico(preCargadas?: IncidenciaAsignada[]): Pr
     resueltas: incidencias.filter((i) => i.estado === "Resuelta").length,
   };
 }
+
+/** Incidencia SIN dueño (cola de disponibles, modelo «inDrive»). */
+export interface IncidenciaDisponible extends IncidenciaResumen {
+  /** Nivel de prioridad (1=Baja … 4=Crítica): orden del tablero. */
+  prioridad_nivel: number;
+}
+
+/**
+ * COLA DE DISPONIBLES: incidencias en estado Pendiente o Derivada SIN
+ * asignación activa. La lista la RPC 0025 (`incidencias_disponibles_tecnico`,
+ * SECURITY INVOKER): aplican TODAS las policies RLS al técnico que consulta.
+ * Orden del tablero: primero prioridad mayor, luego las más antiguas.
+ */
+export const listarIncidenciasDisponibles = cache(async (): Promise<IncidenciaDisponible[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("incidencias_disponibles_tecnico");
+
+  type FilaDisponible = {
+    id: string;
+    codigo: string;
+    descripcion: string;
+    tipo: string;
+    subtipo: string | null;
+    prioridad: string;
+    prioridad_nivel: number;
+    estado: string;
+    ambiente_nombre: string;
+    ambiente_codigo: string;
+    tipo_ambiente: string | null;
+    piso: string | null;
+    pabellon: string | null;
+    sede: string | null;
+    fecha_reporte: string;
+    area_destino: string | null;
+    servicio_destino: string | null;
+  };
+
+  if (error) {
+    throw new Error(`No se pudo cargar la cola de incidencias disponibles: ${error.message}`);
+  }
+  return ((data ?? []) as unknown as FilaDisponible[]).map((f) => ({
+    id: f.id,
+    codigo: f.codigo,
+    tipo: f.tipo,
+    subtipo: f.subtipo,
+    prioridad: f.prioridad,
+    estado: f.estado,
+    descripcion: f.descripcion,
+    fecha_reporte: f.fecha_reporte,
+    ambiente_nombre: f.ambiente_nombre,
+    ambiente_codigo: f.ambiente_codigo,
+    tipo_ambiente: f.tipo_ambiente,
+    piso: f.piso,
+    pabellon: f.pabellon,
+    sede: f.sede,
+    tecnico_asignado: null,
+    area_responsable: f.area_destino,
+    servicio_responsable: f.servicio_destino,
+    prioridad_nivel: f.prioridad_nivel,
+  }));
+});
 
 /** Registro técnico (diagnóstico/acciones/solución) de una incidencia. */
 export interface RegistroTecnico {

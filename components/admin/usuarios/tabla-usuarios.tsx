@@ -143,7 +143,7 @@ export function TablaUsuarios({
       <div className="flex justify-end">
         <Button onClick={() => setCrearAbierto(true)}>
           <Plus aria-hidden />
-          Crear usuario
+          Agregar técnico
         </Button>
       </div>
 

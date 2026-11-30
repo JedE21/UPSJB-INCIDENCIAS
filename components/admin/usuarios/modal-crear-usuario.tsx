@@ -29,7 +29,7 @@ export function ModalCrearUsuario({ roles, open, onClose }: { roles: RolOpcion[]
   const [apellidoMaterno, setApellidoMaterno] = React.useState("");
   const [documento, setDocumento] = React.useState("");
   const [telefono, setTelefono] = React.useState("");
-  const [rol, setRol] = React.useState("USUARIO");
+  const [rol, setRol] = React.useState("TECNICO");
   const [contrasena, setContrasena] = React.useState("");
 
   const esFormValido =
@@ -67,7 +67,7 @@ export function ModalCrearUsuario({ roles, open, onClose }: { roles: RolOpcion[]
     toast({ title: res.exito ?? "Usuario creado", variant: "success" });
     // Reset y cierre
     setCorreo(""); setNombres(""); setApellidoPaterno(""); setApellidoMaterno("");
-    setDocumento(""); setTelefono(""); setRol("USUARIO"); setContrasena("");
+    setDocumento(""); setTelefono(""); setRol("TECNICO"); setContrasena("");
     onClose();
     router.refresh();
   }
@@ -76,16 +76,17 @@ export function ModalCrearUsuario({ roles, open, onClose }: { roles: RolOpcion[]
     <Modal
       open={open}
       onClose={onClose}
-      title="Crear usuario"
+      title="Agregar técnico o usuario"
       description="Crea la cuenta en Supabase Auth con perfil y rol. La contraseña se define aquí y se entrega al usuario por un canal seguro (no se envía por correo)."
     >
       <form onSubmit={enviar} className="flex flex-col gap-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="nuevo-correo">Correo *</Label>
+            <Label htmlFor="nuevo-correo">Correo institucional *</Label>
             <Input
               id="nuevo-correo"
               type="email"
+              pattern="[^@\s]+@upsjb\.edu\.pe"
               value={correo}
               onChange={(e) => setCorreo(e.target.value)}
               placeholder="usuario@upsjb.edu.pe"
@@ -137,7 +138,7 @@ export function ModalCrearUsuario({ roles, open, onClose }: { roles: RolOpcion[]
           <Label htmlFor="nuevo-contrasena">Contraseña inicial * (mín. 8 caracteres)</Label>
           <Input
             id="nuevo-contrasena"
-            type="text"
+            type="password"
             value={contrasena}
             onChange={(e) => setContrasena(e.target.value)}
             autoComplete="new-password"

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Código de acceso · SIR-UPSJB</title>
+  </head>
+  <!--
+    Plantilla «Magic Link» de Supabase Auth para el acceso por código OTP.
+    Pegar en: Supabase Dashboard → Authentication → Emails → Magic Link.
+    Es imprescindible que conserve {{ .Token }}: sin ese token GoTrue solo
+    envía un enlace y el usuario nunca recibe un código de 6 dígitos.
+    Asunto recomendado: SIR-UPSJB · Tu código de acceso es {{ .Token }}
+
+    La vigencia de «5 minutos» exige Email OTP Expiration = 300 en el panel.
+    El servicio de correo integrado de Supabase solo entrega a miembros del
+    equipo de la organización (2 correos/hora) y no sirve para los usuarios
+    @upsjb.edu.pe: hace falta SMTP institucional. Ver docs/OTP-ACCESO.md.
+  -->
+  <body style="margin:0;padding:0;background:#090909;color:#ffffff;font-family:-apple-system,'Segoe UI',Inter,Roboto,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#090909;padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#171719;border:1px solid #2a2a2f;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:0;height:4px;background:linear-gradient(90deg,#FF0A41,#B90832);"></td>
+            </tr>
+            <tr>
+              <td style="padding:28px 32px 8px;">
+                <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#A7A7AD;">
+                  Universidad Privada San Juan Bautista
+                </p>
+                <h1 style="margin:6px 0 0;font-size:22px;line-height:1.2;color:#FFFFFF;">
+                  SIR-UPSJB
+                </h1>
+                <p style="margin:4px 0 0;font-size:12px;color:#A7A7AD;">
+                  Sistema Integral de Registro, Atención y Seguimiento de Incidencias
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 32px 0;">
+                <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#EDEDEF;">
+                  Recibimos una solicitud de acceso para <strong style="color:#FFFFFF;">{{ .Email }}</strong>.
+                  Usa este código de verificación de un solo uso:
+                </p>
+                <div style="margin:20px 0 22px;padding:20px 16px;text-align:center;background:#090909;border:1px solid #FF0A41;border-radius:12px;">
+                  <p style="margin:0 0 8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#A7A7AD;">
+                    Código de verificación
+                  </p>
+                  <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:36px;letter-spacing:10px;font-weight:700;color:#FFFFFF;">
+                    {{ .Token }}
+                  </p>
+                </div>
+                <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#A7A7AD;">
+                  El código vence en <strong style="color:#FFFFFF;">5 minutos</strong> y solo puede
+                  usarse una vez. Si no solicitaste este acceso, ignora el mensaje y comunícate con
+                  la administración del sistema.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0 32px 26px;">
+                <div style="padding:14px 16px;border:1px solid #2a2a2f;border-radius:10px;background:#101012;">
+                  <p style="margin:0;font-size:12px;line-height:1.6;color:#A7A7AD;">
+                    <strong style="color:#FFFFFF;">Aviso de seguridad.</strong> El personal del
+                    sistema nunca te pedirá este código por teléfono, chat ni correo.
+                  </p>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:18px 32px 26px;border-top:1px solid #2a2a2f;">
+                <p style="margin:0;font-size:11px;line-height:1.6;color:#77777d;">
+                  Enviado automáticamente por {{ .SiteURL }} · No responder a este mensaje.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -24,11 +24,11 @@ export function EmptyState({
     <div
       data-slot="empty-state"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center",
+        "relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-dashed border-border/80 bg-card/40 px-6 py-14 text-center",
         className
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-xl bg-muted">
+      <div className="flex size-12 items-center justify-center rounded-xl border border-border/70 bg-muted ring-1 ring-inset ring-white/5">
         <Icon className="size-6 text-muted-foreground" aria-hidden />
       </div>
       <div className="space-y-1">

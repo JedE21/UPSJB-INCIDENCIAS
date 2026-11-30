@@ -16,18 +16,23 @@ export function FadeIn({
   delay?: number;
   className?: string;
 }) {
+  // useReducedMotion() devuelve null durante el SSR y true en el cliente con
+  // la preferencia activa. Ramificar el JSX por ese valor rompía la hidratación
+  // (el servidor pintaba style inline y el cliente no). El árbol debe ser el
+  // mismo en ambos lados: la preferencia solo ajusta la duración, que no se
+  // serializa en el HTML.
   const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.5,
+        delay: reduceMotion ? 0 : delay,
+        ease: "easeOut",
+      }}
       className={className}
     >
       {children}

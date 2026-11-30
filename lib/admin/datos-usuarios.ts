@@ -80,6 +80,7 @@ export interface RolOpcion {
 
 export async function listarRolesOpciones(): Promise<RolOpcion[]> {
   const supabase = await createClient();
-  const { data } = await supabase.from("roles").select("id, nombre, activo").order("nombre");
+  // CORREGIDO: filtrar solo roles activos (el rol SUPERVISOR fue eliminado por migración 0023)
+  const { data } = await supabase.from("roles").select("id, nombre, activo").eq("activo", true).order("nombre");
   return (data ?? []) as RolOpcion[];
 }

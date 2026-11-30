@@ -24,7 +24,7 @@
 
 - **Frontend:** ✅ Build exitoso (Next.js 16, rutas estáticas y dinámicas correctas, middleware/proxy activo). Typecheck `tsc --noEmit` sin errores.
 - **Supabase:** ✅ Conectividad verificada en producción (RPC `registrar_lectura_qr` ejecutó INSERT real).
-- **Auth:** ✅ Email provider + hook `custom_access_token_hook` (migración 0010) según diseño. **Verificación pendiente por el usuario:** en Supabase Dashboard → Authentication → URL Configuration, confirmar que las Redirect URLs incluyan `https://sir-upsjb.vercel.app/**` (además de `http://localhost:3000/**`).
+- **Auth:** ✅ Email provider + hook `custom_access_token_hook` (migración 0010) según diseño. **Redirect URLs configuradas (20/10/2026, vía Management API):** `http://localhost:3000/**` y `https://sir-upsjb.vercel.app/**`; `site_url = https://sir-upsjb.vercel.app`. Punto crítico del flujo de recuperación: sin esta lista, GoTrue descartaba el `redirectTo` de `resetPasswordForEmail` y el enlace del correo caía en la raíz del sitio con `#error=access_denied&error_code=otp_expired` ("Email link is invalid or has expired").
 - **Storage:** ✅ Buckets privados `evidencias` y `reportes` con 8 policies (0009); acceso solo por signed URLs.
 - **Realtime:** ✅ Publication `supabase_realtime` con tabla `public.notificaciones` (0018).
 - **RLS:** ✅ Habilitado masivamente sobre todas las tablas públicas (0007 vía bloque `DO`), guardas anti-abuso (0008), políticas por tabla (0007/0009) y verificación integral (0020).
@@ -82,7 +82,7 @@ La prueba end-to-end completa **QR → ambiente → reporte → incidencia → a
 ## 7. Problemas pendientes
 
 1. **Repo institucional desactualizado:** `upsjbincidencias-dotcom/UPSJB-INCIDENCIAS` no recibió el commit `0d2be55` (403). Pendiente: agregar a `JedE21` como colaborador o cambiar credencial local.
-2. **Redirect URLs de Supabase Auth:** confirmar `https://sir-upsjb.vercel.app/**` en el Dashboard.
+2. ~~**Redirect URLs de Supabase Auth:** confirmar `https://sir-upsjb.vercel.app/**` en el Dashboard.~~ ✅ **RESUELTO (20/10/2026):** `uri_allow_list` configurado vía Management API (`http://localhost:3000/**` + `https://sir-upsjb.vercel.app/**`); `site_url` apunta a producción. Prueba de verificación: GET `/auth/v1/verify` con token inválido ahora devuelve 303 → `http://localhost:3000/auth/callback?tipo=recuperacion#error=...` (antes caía en la raíz del Site URL).
 3. **Dominio institucional:** pendiente de asignación por UPSJB (ver §1).
 4. **ESLint:** no configurado; añadir `eslint-config-next` como mejora de mantenimiento.
 5. **Validación institucional pendiente (Filial Ica):** procedimientos, responsables, tiempos, nombres definitivos de áreas, inventario de ambientes y políticas de servicio — sin datos inventados en producción.

@@ -1,0 +1,4 @@
+[functions.seguridad-institucional]
+# El gateway puede recibir anon para registro; la función exige firma del backend
+# y valida el JWT con Auth para TODAS las operaciones restantes.
+verify_jwt = false

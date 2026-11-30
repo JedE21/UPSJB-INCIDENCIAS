@@ -23,10 +23,12 @@ export function SiteHeader({
   const reduceMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-seguro sm:gap-4">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-seguro sm:gap-4">
         <Link href="/" className="flex items-center gap-2" aria-label="Inicio">
-          <LogoUpsjb className="h-9" />
+          <span className="rounded-md bg-white px-2 py-1.5 shadow-sm shadow-black/20">
+            <LogoUpsjb className="h-6 sm:h-7" />
+          </span>
           <span className="sr-only">
             {siteConfig.name} — {siteConfig.institution}
           </span>
@@ -42,9 +44,9 @@ export function SiteHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors",
                   active
-                    ? "bg-primary/10 font-medium text-primary"
+                    ? "bg-primary/10 font-medium text-primary ring-1 ring-inset ring-primary/20"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
@@ -90,7 +92,7 @@ export function SiteHeader({
           animate={{ opacity: 1, height: "auto" }}
           exit={reduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="overflow-hidden border-t bg-background shadow-lg shadow-black/5 md:hidden"
+          className="overflow-hidden border-t border-border/60 bg-background shadow-2xl shadow-black/40 md:hidden"
           aria-label="Navegación principal móvil"
         >
           <div className="px-seguro pb-seguro pt-3">
@@ -105,9 +107,9 @@ export function SiteHeader({
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors",
+                      "flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
                       active
-                        ? "bg-primary/10 font-medium text-primary"
+                        ? "bg-primary/10 font-medium text-primary ring-1 ring-inset ring-primary/20"
                         : "text-muted-foreground hover:bg-accent hover:text-foreground"
                     )}
                   >

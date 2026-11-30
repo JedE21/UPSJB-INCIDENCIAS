@@ -137,7 +137,7 @@ export function ListaAsignadas({ incidencias }: { incidencias: IncidenciaAsignad
           title="Sin resultados"
           description={
             incidencias.length === 0
-              ? "No tienes incidencias asignadas. Cuando coordinación te asigne una, aparecerá aquí."
+              ? "No tienes incidencias asignadas. Toma una de la cola de disponibles o espera la asignación de coordinación."
               : "Ninguna incidencia coincide con la búsqueda o los filtros aplicados."
           }
         />

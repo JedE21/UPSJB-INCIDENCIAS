@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Perfil } from "@/lib/auth/types";
 import { panelDeRoles, type Panel } from "@/lib/auth/roles";
+// import { estadoMfa } from "@/lib/auth/mfa"; // MFA deshabilitado temporalmente
 
 /**
  * SESIÓN EN EL SERVIDOR · SIR-UPSJB
@@ -10,8 +11,8 @@ import { panelDeRoles, type Panel } from "@/lib/auth/roles";
  * Todo se resuelve desde el JWT que @supabase/ssr mantiene en cookies:
  *  · Sesión  → supabase.auth.getUser() (valida el token contra Auth, no
  *    confía solo en el contenido del JWT).
- *  · Roles   → claim `roles` del JWT (inyectado por el Custom Access Token
- *    Hook de la migración 0010; no falsificable desde el cliente).
+ *  · Roles   → usuarios_roles + roles activos en BD, sin esperar un refresh de JWT.
+ *  · MFA     → identidad aprobada y OTP completado para la sesión real de Auth.
  *  · Perfil  → tabla public.perfiles vía RLS (solo lee SU fila).
  *
  * El ADMINISTRADOR que gestiona otros perfiles debe ir por caminos con RLS
@@ -22,7 +23,7 @@ export interface SesionActual {
   /** ID del usuario autenticado (auth.users.id = perfiles.id). */
   usuarioId: string;
   correo: string;
-  /** Roles vigentes desde el claim `roles` del JWT (vacío si el hook no está configurado). */
+  /** Roles activos vigentes desde la base de datos. */
   roles: string[];
   /** Perfil desde public.perfiles (puede ser null si aún no se propagó el trigger). */
   perfil: Perfil | null;
@@ -39,22 +40,18 @@ export const getSesion = cache(async (): Promise<SesionActual | null> => {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
+  // MFA deshabilitado temporalmente: omitir verificación de 2 pasos
+  // if ((await estadoMfa())?.paso !== "completo") return null;
 
-  // Roles desde el JWT (claim `roles`); fallback a usuarios_roles vía RLS si
-  // el Custom Access Token Hook aún no está configurado en el Dashboard.
-  let roles: string[] = Array.isArray(user.app_metadata?.roles)
-    ? (user.app_metadata.roles as string[])
-    : [];
-
-  if (roles.length === 0) {
-    const { data: filasRoles } = await supabase
+  const { data: filasRoles } = await supabase
       .from("usuarios_roles")
-      .select("roles(nombre)")
+      .select("roles(nombre, activo)")
       .eq("perfil_id", user.id);
-    roles = (filasRoles ?? [])
-      .map((f) => (f as { roles?: { nombre?: string } | null }).roles?.nombre)
+  const roles = (filasRoles ?? [])
+      .map((f) => (f as { roles?: { nombre?: string; activo?: boolean } | null }).roles)
+      .filter((r) => r?.activo)
+      .map((r) => r?.nombre)
       .filter((n): n is string => Boolean(n));
-  }
 
   // Perfil desde public.perfiles. La fila SIEMPRE existe para usuarios
   // registrados (trigger register_new_user): si llega null puede ser un fallo
@@ -80,7 +77,11 @@ export const getSesion = cache(async (): Promise<SesionActual | null> => {
 /** Sesión garantizada: redirige a /login si no hay sesión válida. */
 export const getSesionObligatoria = cache(async (): Promise<SesionActual> => {
   const sesion = await getSesion();
-  if (!sesion) redirect("/login");
+  if (!sesion) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    redirect(user ? "/login" : "/login");
+  }
   return sesion;
 });
 

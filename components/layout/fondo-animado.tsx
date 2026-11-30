@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Fondo animado "consola UPSJB" (lenguaje del mockup aprobado):
- *  · Canvas con red de partículas conectadas (rojo institucional).
+ *  · Canvas con red de partículas conectadas (azul institucional).
  *  · Rejilla técnica con máscara radial y pulso.
  *  · Línea de barrido vertical (scanline).
  *  · Resplandor que sigue el cursor.
@@ -36,7 +36,7 @@ export function FondoAnimado() {
     resize();
     window.addEventListener("resize", resize);
 
-    const COLORES = ["rgba(255,4,0,", "rgba(255,57,54,", "rgba(255,118,115,"];
+    const COLORES = ["rgba(57,120,246,", "rgba(101,165,255,", "rgba(125,178,255,"];
 
     class Particula {
       x = 0;
@@ -101,7 +101,7 @@ export function FondoAnimado() {
             ctx.beginPath();
             ctx.moveTo(particulas[i].x, particulas[i].y);
             ctx.lineTo(particulas[j].x, particulas[j].y);
-            ctx.strokeStyle = `rgba(255,118,115,${0.055 * (1 - d / 90)})`;
+            ctx.strokeStyle = `rgba(101,165,255,${0.06 * (1 - d / 90)})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }

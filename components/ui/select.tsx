@@ -17,9 +17,9 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
       <select
         data-slot="select"
         className={cn(
-          "border-input bg-background flex h-9 w-full appearance-none items-center rounded-md border pl-3 pr-10 text-base shadow-xs transition-[color,border-color,box-shadow] outline-none md:text-sm",
-          "hover:border-ring/50 hover:bg-accent/30",
-          "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+          "border-input bg-[#0c0c0e]/80 flex h-10 w-full appearance-none items-center rounded-lg border pl-3.5 pr-10 text-base transition-[color,border-color,box-shadow] outline-none md:text-sm",
+          "hover:border-primary/40 hover:bg-accent/40",
+          "focus-visible:border-ring focus-visible:ring-ring/25 focus-visible:ring-[3px]",
           "aria-invalid:ring-destructive/20 aria-invalid:border-destructive",
           "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
           className
@@ -32,7 +32,7 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
       {/* Chip de chevron: separador fino + área táctil estable, siempre alineado. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-y-0.5 right-0.5 flex w-8 items-center justify-center rounded-r-md border-l border-border/60 bg-muted/40"
+        className="pointer-events-none absolute inset-y-0.5 right-0.5 flex w-8 items-center justify-center rounded-r-lg border-l border-border/60 bg-muted/40"
       >
         <ChevronDown className="size-3.5 shrink-0 text-muted-foreground/80" />
       </span>

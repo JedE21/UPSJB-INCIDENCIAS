@@ -7,6 +7,7 @@ import {
   CirclePlay,
   ClipboardList,
   Clock,
+  Handshake,
   LayoutDashboard,
   Timer,
   TriangleAlert,
@@ -25,7 +26,7 @@ import { StatCard } from "@/components/shared/stat-card";
 import { PriorityBadge, StatusBadge } from "@/components/incidencias/badges";
 import { cn } from "@/lib/utils";
 import { ListaAsignadas } from "@/components/tecnico/lista-asignadas";
-import { obtenerKpisTecnico, listarIncidenciasAsignadas } from "@/lib/incidencias/datos";
+import { obtenerKpisTecnico, listarIncidenciasAsignadas, listarIncidenciasDisponibles } from "@/lib/incidencias/datos";
 import { obtenerSlasAsignadas } from "@/lib/incidencias/sla";
 import { notificarAlertasSla } from "@/lib/notificaciones/alertas";
 import { fechaHora } from "@/lib/fechas";
@@ -48,9 +49,10 @@ export default async function TecnicoDashboardPage() {
   // Optimización (Fase 14): la lista se carga UNA vez y los KPIs se derivan
   // de ella (antes: 2 consultas idénticas en paralelo).
   const asignadas = await listarIncidenciasAsignadas();
-  const [kpis, slas] = await Promise.all([
+  const [kpis, slas, disponibles] = await Promise.all([
     obtenerKpisTecnico(asignadas),
     obtenerSlasAsignadas(),
+    listarIncidenciasDisponibles(),
   ]);
 
   // Alertas SLA → notificaciones internas (RPC 0018, dedupe: solo crea las
@@ -79,35 +81,42 @@ export default async function TecnicoDashboardPage() {
         description="Resumen de tu carga de trabajo: incidencias asignadas y en atención."
       />
 
-      {/* KPIs básicos */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* KPIs básicos (incluye la cola de disponibles) */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <StatCard
+          icon={Handshake}
+          label="Disponibles (cola)"
+          value={disponibles.length}
+          hint="Incidencias sin asignar: tómalas sin esperar al coordinador."
+          delay={0}
+        />
         <StatCard
           icon={ClipboardList}
           label="Asignadas (por aceptar)"
           value={kpis.asignadas}
           hint="Incidencias que te fueron asignadas."
-          delay={0}
+          delay={0.05}
         />
         <StatCard
           icon={CirclePlay}
           label="En proceso"
           value={kpis.enProceso}
           hint="Atención activa."
-          delay={0.05}
+          delay={0.1}
         />
         <StatCard
           icon={CirclePause}
           label="En espera"
           value={kpis.enEspera}
           hint="Pausadas con motivo registrado."
-          delay={0.1}
+          delay={0.15}
         />
         <StatCard
           icon={CircleCheck}
           label="Resueltas"
           value={kpis.resueltas}
           hint="Pendientes de cierre por el reportante."
-          delay={0.15}
+          delay={0.2}
         />
       </div>
 

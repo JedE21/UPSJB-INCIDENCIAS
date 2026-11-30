@@ -30,3 +30,15 @@ export interface EstadoAccion {
   error: string | null;
   exito?: string | null;
 }
+
+/**
+ * Resultado del flujo OTP de acceso (correo + código).
+ *  · correo  → dirección normalizada, necesaria para verificar el token.
+ *  · destino → home del panel del rol; el cliente navega tras confirmar.
+ */
+export interface EstadoOTP {
+  error: string | null;
+  exito?: string | null;
+  correo?: string | null;
+  destino?: string | null;
+}

@@ -43,7 +43,7 @@ export function FormularioLogin({ siguiente }: { siguiente?: string }) {
           </div>
           <CardTitle className="text-xl">Iniciar sesión</CardTitle>
           <CardDescription className="text-balance">
-            Acceso para personal autorizado del sistema de incidencias de la{" "}
+            Acceso para estudiantes y personal autorizado del sistema de incidencias de la{" "}
             {siteConfig.institution} — {siteConfig.branch}.
           </CardDescription>
         </div>
@@ -63,13 +63,13 @@ export function FormularioLogin({ siguiente }: { siguiente?: string }) {
           ) : null}
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="correo">Correo institucional</Label>
+            <Label htmlFor="correo">Correo electrónico</Label>
             <Input
               id="correo"
               name="correo"
               type="email"
               autoComplete="email"
-              placeholder="usuario@upsjb.edu.pe"
+              placeholder="Correo habitual de tu cuenta"
               required
               disabled={pendiente}
             />
@@ -106,14 +106,12 @@ export function FormularioLogin({ siguiente }: { siguiente?: string }) {
             <a href="/recuperar" className="text-muted-foreground underline-offset-4 hover:underline">
               ¿Olvidaste tu contraseña?
             </a>
-            <span className="text-muted-foreground">
-              ¿Sin cuenta? <a href="/informacion" className="underline-offset-4 hover:underline">Ver información</a>
-            </span>
           </div>
 
-          <p className="text-center text-xs text-muted-foreground">
-            Los estudiantes no necesitan cuenta para reportar o consultar incidencias.
-          </p>
+          <a href="/registro" className="text-center text-sm text-primary underline-offset-4 hover:underline">
+            ¿Eres estudiante nuevo? Crear cuenta
+          </a>
+          <p className="text-center text-xs text-muted-foreground">Si tu cuenta usa Gmail, conserva tu correo y contraseña habituales.</p>
         </form>
       </CardContent>
 

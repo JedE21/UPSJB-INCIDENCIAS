@@ -17,11 +17,15 @@
 .DS_Store
 *.pem
 
-# debug
+# debug / artefactos de auditoría local
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.playwright-mcp/
+claves_temporales_tmp.txt
+login_tmp.cjs
+test-login.mjs
 
 # env files — NUNCA subir credenciales
 .env*

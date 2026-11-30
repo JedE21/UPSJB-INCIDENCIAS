@@ -166,9 +166,9 @@ export default async function AdminDashboardPage() {
                 {porEstado.map((s) => (
                   <li key={s.nombre} className="flex items-center gap-3">
                     <span className="w-28 shrink-0 text-sm">{s.nombre}</span>
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-white/[0.03]">
                       <div
-                        className="h-full rounded-full bg-primary/70"
+                        className="barra-kpi h-full rounded-full bg-gradient-to-r from-primary to-[#ff5c7d]"
                         style={{ width: `${Math.round((s.cantidad / maxEstado) * 100)}%` }}
                       />
                     </div>
@@ -198,9 +198,9 @@ export default async function AdminDashboardPage() {
                 {porTipo.slice(0, 6).map((s) => (
                   <li key={s.nombre} className="flex items-center gap-3">
                     <span className="w-28 shrink-0 truncate text-sm">{s.nombre}</span>
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-white/[0.03]">
                       <div
-                        className="h-full rounded-full bg-primary/50"
+                        className="barra-kpi h-full rounded-full bg-gradient-to-r from-primary/70 to-[#ff5c7d]/80"
                         style={{ width: `${Math.round((s.cantidad / maxTipo) * 100)}%` }}
                       />
                     </div>
@@ -237,7 +237,7 @@ export default async function AdminDashboardPage() {
                 <li key={i.id}>
                   <Link
                     href={`/seguimiento?codigo=${encodeURIComponent(i.codigo)}`}
-                    className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-muted/30 px-3 py-2 text-sm transition-colors hover:bg-accent/40"
+                    className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border/70 bg-card/50 px-3 py-2 text-sm transition-colors hover:border-primary/25 hover:bg-accent/30"
                   >
                     <span className="font-mono text-xs font-semibold">{i.codigo}</span>
                     <span className="min-w-0 flex-1 basis-40 truncate">{i.ambiente} — {i.descripcion}</span>
@@ -264,7 +264,7 @@ export default async function AdminDashboardPage() {
               <Link
                 key={m.href}
                 href={m.href}
-                className="flex flex-col gap-1 rounded-xl border bg-muted/20 p-4 transition-colors hover:bg-accent/40"
+                className="tarjeta-interactiva group flex flex-col gap-1 rounded-xl border border-border/70 bg-card/60 p-4 hover:bg-accent/30"
               >
                 <span className="flex items-center gap-2 text-sm font-medium">
                   <m.icon className="size-4 text-primary" aria-hidden />

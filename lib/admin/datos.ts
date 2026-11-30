@@ -628,14 +628,11 @@ export async function obtenerDatosDashboardAdmin(): Promise<DatosDashboardAdmin>
     ambiente: r.ambientes?.nombre ?? "—",
   }));
 
-  // Estados finales (2 filas): la consulta de catálogo es barata y estable.
-  const { data: finalesData } = await supabase
-    .from("estados_incidencia")
-    .select("nombre")
-    .eq("es_final", true);
-  const finales = new Set((finalesData ?? []).map((e) => e.nombre));
+  // Estados finales conocidos (hasta que la BD tenga correctamente es_final=true).
+  // TODO: Eliminar cuando la migración corrija es_final en estados_incidencia.
+  const estadosFinalesConocidos = new Set(["Resuelta", "Cerrada", "Cancelada"]);
   const incidenciasAbiertas = porEstado
-    .filter((e) => !finales.has(e.nombre))
+    .filter((e) => !estadosFinalesConocidos.has(e.nombre))
     .reduce((acc, e) => acc + e.cantidad, 0);
 
   return {

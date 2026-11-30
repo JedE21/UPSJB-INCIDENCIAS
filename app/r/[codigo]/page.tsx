@@ -48,12 +48,22 @@ export default async function QrPublicoPage({ params }: Props) {
     return <PantallaNoEncontrado codigo={codigo} />;
   }
 
-  let qr: Awaited<ReturnType<typeof resolverQrPublico>> = null;
+  let qr: Awaited<ReturnType<typeof resolverQrPublico>> | null = null;
+  let errorTipo: "infra" | "config" | "consulta" | null = null;
   try {
     qr = await resolverQrPublico(codigo);
-  } catch {
-    // Fallo de infraestructura (BD no disponible): pantalla amigable con
-    // reintentos manuales; nunca un 500 crudo en el teléfono del usuario.
+  } catch (e: any) {
+    const msg = e?.message ?? "";
+    if (msg.startsWith("INFRA_ERR:")) {
+      errorTipo = "infra";
+    } else if (msg.startsWith("CONFIG_ERR:")) {
+      errorTipo = "config";
+    } else if (msg.includes("No se pudo completar la consulta")) {
+      errorTipo = "consulta";
+    }
+    if (errorTipo === "infra" || errorTipo === "config") {
+      return <PantallaErrorServicio codigo={codigo} tipo={errorTipo} mensaje={e?.message?.replace(/^INFRA_ERR: |^CONFIG_ERR: /, "")} />;
+    }
     return <PantallaErrorServicio codigo={codigo} />;
   }
 
@@ -122,8 +132,27 @@ export default async function QrPublicoPage({ params }: Props) {
   );
 }
 
-/** El servicio no respondió: pantalla amigable (no 500 crudo). */
-function PantallaErrorServicio({ codigo }: { codigo: string }) {
+/** Pantalla de error con detalle técnico (no 500 crudo). */
+function PantallaErrorServicio({ 
+  codigo, 
+  tipo = null, 
+  mensaje = null 
+}: { 
+  codigo: string; 
+  tipo?: "infra" | "config" | null;
+  mensaje?: string | null;
+}) {
+  const titulo = tipo === "infra" 
+    ? "Problema temporal de conexión" 
+    : tipo === "config" 
+      ? "Error de configuración del servicio"
+      : "No se pudo verificar el código";
+  const descripcion = tipo === "infra"
+    ? `No se pudo conectar al servidor para validar el código ${codigo}. Verifica tu conexión e intenta de nuevo escaneando el código.`
+    : tipo === "config"
+      ? `El servicio de verificación no está disponible actualmente. Contacta al administrador del sistema.`
+      : `Tuvimos un problema temporal al validar el QR ${codigo}. Verifica tu conexión e intenta de nuevo escaneando el código.`;
+  
   return (
     <div className="px-seguro relative mx-auto w-full max-w-2xl py-16">
       <div className="aurora-fondo" aria-hidden />
@@ -132,12 +161,8 @@ function PantallaErrorServicio({ codigo }: { codigo: string }) {
           <div className="flex size-12 items-center justify-center rounded-xl bg-amber-500/10">
             <ShieldAlert className="size-6 text-amber-600" aria-hidden />
           </div>
-          <CardTitle className="mt-2 text-xl">No se pudo verificar el código</CardTitle>
-          <CardDescription>
-            Tuvimos un problema temporal al validar el QR{" "}
-            {codigo ? <span className="font-tecnica">({codigo})</span> : null}. Verifica tu conexión
-            e intenta de nuevo escaneando el código.
-          </CardDescription>
+          <CardTitle className="mt-2 text-xl">{titulo}</CardTitle>
+          <CardDescription>{descripcion}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button asChild variant="outline">

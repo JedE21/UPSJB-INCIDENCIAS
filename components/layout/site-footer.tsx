@@ -87,13 +87,19 @@ const redes = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-card/60">
-      <div className="mx-auto max-w-6xl px-seguro py-10">
+    <footer className="relative border-t border-border/60 bg-[#070c14]/80">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+      />
+      <div className="mx-auto max-w-6xl px-seguro py-12">
         {/* Columnas principales */}
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           {/* Marca */}
           <div className="flex flex-col gap-4">
-            <LogoUpsjb className="h-10 w-auto self-start" />
+            <span className="self-start rounded-lg bg-white px-3 py-2 shadow-sm shadow-black/20">
+              <LogoUpsjb className="h-8 w-auto" />
+            </span>
             <p className="font-tecnica text-xs uppercase tracking-widest text-primary">
               {siteConfig.name} · {siteConfig.title}
             </p>
@@ -110,7 +116,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={r.label}
-                  className="flex size-9 items-center justify-center rounded-md border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                  className="flex size-9 items-center justify-center rounded-lg border border-border/70 bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
                 >
                   <r.icono className="size-4" aria-hidden />
                 </a>

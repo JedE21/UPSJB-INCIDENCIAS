@@ -630,6 +630,62 @@ export async function aceptarIncidenciaAsignada(
 }
 
 /**
+ * TOMA DIRECTA por el técnico (modelo «inDrive», RPC 0025): la incidencia
+ * Pendiente/Derivada SIN dueño la asigna el PROPIO técnico sin esperar al
+ * coordinador (que conserva vía alternativa su asignación manual 0016).
+ * La RPC revalida en BD: técnico activo, estado disponible, área destino si
+ * existe derivación y unicidad de la asignación activa (bloqueo FOR UPDATE:
+ * dos tomas simultáneas fallan limpio con «ya fue tomada»).
+ */
+export async function tomarIncidenciaDisponible(
+  incidenciaId: string
+): Promise<EstadoAccionGenerica> {
+  if (!esUuid(incidenciaId)) return { error: "Incidencia no válida." };
+  const sesion = await getSesion();
+  if (!sesion) return { error: "Sesión expirada. Vuelve a iniciar sesión." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("tecnico_toma_incidencia", {
+    p_incidencia_id: incidenciaId,
+  });
+  if (error) {
+    return { error: traducirErrorToma(error.message) };
+  }
+
+  // SLA (0017): la toma es la primera respuesta al reporte. Fallo no bloquea
+  // la toma (el backfill del reporte lo recupera).
+  const { error: errorSla } = await supabase.rpc("refrescar_sla_incidencia", {
+    p_incidencia_id: incidenciaId,
+  });
+  if (errorSla) {
+    console.error("SLA no actualizado al tomar la incidencia:", errorSla.message);
+  }
+
+  return { error: null };
+}
+
+/** Traduce los errores de la RPC 0025 (toma) a mensajes claros. */
+function traducirErrorToma(mensaje: string): string {
+  const m = mensaje || "";
+  if (m.includes("no está registrado como técnico")) {
+    return "Tu cuenta no está registrada como técnico activo.";
+  }
+  if (m.includes("ya fue tomada")) {
+    return "La incidencia ya fue tomada por otro técnico (o asignada por coordinación).";
+  }
+  if (m.includes("ya no está disponible")) {
+    return "La incidencia ya no está disponible (está resuelta, cerrada o cancelada).";
+  }
+  if (m.includes("pertenece a otra área")) {
+    return "La incidencia pertenece a otra área; solo la pueden tomar técnicos de esa área.";
+  }
+  if (m.includes("row-level security") || m.includes("permission")) {
+    return "Tu cuenta no tiene permisos para tomar incidencias.";
+  }
+  return "No se pudo tomar la incidencia. Intenta nuevamente.";
+}
+
+/**
  * CAMBIAR ESTADO con transición validada EN BD (RPC 0014):
  * Asignada→En proceso · En proceso→En espera · En espera→En proceso.
  * El motivo es obligatorio al poner en espera ([VI]; lo impone la RPC).

@@ -40,7 +40,7 @@ export default function ReportarPage() {
 
       {/* Pill de estado (lenguaje del mockup): soporte siempre conectado. */}
       <div className="mb-5 flex justify-center">
-        <span className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary shadow-[0_0_24px_-8px_rgb(255_57_54/55%)] transition-colors hover:border-primary/45">
+        <span className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary shadow-[0_0_24px_-8px_rgb(255_10_65/55%)] transition-colors hover:border-primary/45">
           <span className="live-dot" aria-hidden />
           <Wrench className="size-3.5" aria-hidden />
           Soporte Técnico conectado · Filial Ica
@@ -72,19 +72,19 @@ export default function ReportarPage() {
         <CardContent className="flex flex-col gap-4">
           <ol className="flex flex-col gap-3 text-sm">
             <li className="flex items-start gap-2 transition-colors">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_57_54/60%)]">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_10_65/60%)]">
                 1
               </span>
               Abre la cámara aquí mismo —o la de tu teléfono— y apunta al QR del ambiente.
             </li>
             <li className="flex items-start gap-2 transition-colors">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_57_54/60%)]">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_10_65/60%)]">
                 2
               </span>
               Elige el tipo de problema, descríbelo brevemente y envía.
             </li>
             <li className="flex items-start gap-2 transition-colors">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_57_54/60%)]">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary shadow-[0_0_14px_-4px_rgb(255_10_65/60%)]">
                 3
               </span>
               Recibe tu código único y sigue el estado de tu reporte.

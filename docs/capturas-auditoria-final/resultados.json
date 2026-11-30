@@ -1,0 +1,2181 @@
+{
+  "resultados": [
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        }
+      ]
+    },
+    {
+      "viewport": "1920-escritorio",
+      "pagina": "panel-compacto",
+      "ancho": 76,
+      "tooltips": 15
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        }
+      ]
+    },
+    {
+      "viewport": "1366-laptop",
+      "pagina": "panel-compacto",
+      "ancho": 76,
+      "tooltips": 15
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 1304,
+          "left": 632
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 1303,
+          "left": 1143
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        }
+      ]
+    },
+    {
+      "viewport": "1280-laptop-pequena",
+      "pagina": "panel-compacto",
+      "ancho": 76,
+      "tooltips": 15
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 1048,
+          "left": 502
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 1047,
+          "left": 887
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 16
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 18
+        }
+      ]
+    },
+    {
+      "viewport": "1024-tablet-horizontal",
+      "pagina": "panel-compacto",
+      "ancho": 76,
+      "tooltips": 15
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 791,
+          "left": 631
+        },
+        {
+          "tag": "div",
+          "clase": "flotante absolute -right-5 top-10 hidden rounded-2xl border border-white/14 bg-[#171719]/9",
+          "right": 772,
+          "left": 596
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        }
+      ]
+    },
+    {
+      "viewport": "768-tablet-vertical",
+      "pagina": "panel-drawer",
+      "drawer": {
+        "visible": true,
+        "width": 768,
+        "dentro": true,
+        "etiquetas": [
+          "Dashboard",
+          "Notificaciones",
+          "Mis incidencias",
+          "Incidencias",
+          "Infraestructura",
+          "Equipos",
+          "Códigos QR",
+          "Organización",
+          "Usuarios",
+          "Roles y permisos",
+          "Configuración",
+          "Catálogo UI",
+          "Reportes",
+          "Auditoría",
+          "Mi perfil"
+        ]
+      }
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 454,
+          "left": -24
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute left-1/2 top-0 -z-10 h-64 w-[42rem] -translate-x-1/2 rounded-",
+          "right": 551,
+          "left": -121
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 453,
+          "left": 293
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 453,
+          "left": 293
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        }
+      ]
+    },
+    {
+      "viewport": "430-movil-grande",
+      "pagina": "panel-drawer",
+      "drawer": {
+        "visible": true,
+        "width": 430,
+        "dentro": true,
+        "etiquetas": [
+          "Dashboard",
+          "Notificaciones",
+          "Mis incidencias",
+          "Incidencias",
+          "Infraestructura",
+          "Equipos",
+          "Códigos QR",
+          "Organización",
+          "Usuarios",
+          "Roles y permisos",
+          "Configuración",
+          "Catálogo UI",
+          "Reportes",
+          "Auditoría",
+          "Mi perfil"
+        ]
+      }
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 414,
+          "left": -24
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute left-1/2 top-0 -z-10 h-64 w-[42rem] -translate-x-1/2 rounded-",
+          "right": 531,
+          "left": -141
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 413,
+          "left": 253
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 413,
+          "left": 253
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        }
+      ]
+    },
+    {
+      "viewport": "390-movil-estandar",
+      "pagina": "panel-drawer",
+      "drawer": {
+        "visible": true,
+        "width": 390,
+        "dentro": true,
+        "etiquetas": [
+          "Dashboard",
+          "Notificaciones",
+          "Mis incidencias",
+          "Incidencias",
+          "Infraestructura",
+          "Equipos",
+          "Códigos QR",
+          "Organización",
+          "Usuarios",
+          "Roles y permisos",
+          "Configuración",
+          "Catálogo UI",
+          "Reportes",
+          "Auditoría",
+          "Mi perfil"
+        ]
+      }
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 384,
+          "left": -24
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute left-1/2 top-0 -z-10 h-64 w-[42rem] -translate-x-1/2 rounded-",
+          "right": 516,
+          "left": -156
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 383,
+          "left": 223
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 383,
+          "left": 223
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        }
+      ]
+    },
+    {
+      "viewport": "360-movil-pequeno",
+      "pagina": "panel-drawer",
+      "drawer": {
+        "visible": true,
+        "width": 360,
+        "dentro": true,
+        "etiquetas": [
+          "Dashboard",
+          "Notificaciones",
+          "Mis incidencias",
+          "Incidencias",
+          "Infraestructura",
+          "Equipos",
+          "Códigos QR",
+          "Organización",
+          "Usuarios",
+          "Roles y permisos",
+          "Configuración",
+          "Catálogo UI",
+          "Reportes",
+          "Auditoría",
+          "Mi perfil"
+        ]
+      }
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "landing",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-si",
+          "right": 384,
+          "left": -24
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute left-1/2 top-0 -z-10 h-64 w-[42rem] -translate-x-1/2 rounded-",
+          "right": 516,
+          "left": -156
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 383,
+          "left": 223
+        },
+        {
+          "tag": "div",
+          "clase": "pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(cl",
+          "right": 383,
+          "left": 223
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "login",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": []
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "reportar",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "seguimiento",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "informacion",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [
+        {
+          "tag": "div",
+          "clase": "fondo-cursor-glow",
+          "right": 170,
+          "left": -170
+        }
+      ],
+      "consola": []
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "panel",
+      "estado": 200,
+      "overflow": 0,
+      "culpables": [],
+      "consola": [],
+      "etiquetas": [
+        {
+          "texto": "General",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Dashboard",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Notificaciones",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mis incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Gestión de incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Incidencias",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Infraestructura",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Equipos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Códigos QR",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Organización",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Administración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Usuarios",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Roles y permisos",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Configuración",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Catálogo UI",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Analítica y control",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Reportes",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Auditoría",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Cuenta",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        },
+        {
+          "texto": "Mi perfil",
+          "ellipsis": false,
+          "clamp": "2",
+          "alto": 0
+        }
+      ]
+    },
+    {
+      "viewport": "360x640-movil-compacto",
+      "pagina": "panel-drawer",
+      "drawer": {
+        "visible": true,
+        "width": 360,
+        "dentro": true,
+        "etiquetas": [
+          "Dashboard",
+          "Notificaciones",
+          "Mis incidencias",
+          "Incidencias",
+          "Infraestructura",
+          "Equipos",
+          "Códigos QR",
+          "Organización",
+          "Usuarios",
+          "Roles y permisos",
+          "Configuración",
+          "Catálogo UI",
+          "Reportes",
+          "Auditoría",
+          "Mi perfil"
+        ]
+      }
+    }
+  ],
+  "errores": []
+}

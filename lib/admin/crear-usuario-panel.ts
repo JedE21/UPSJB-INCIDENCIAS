@@ -25,6 +25,7 @@ import { exigirAdminConPermiso } from "@/lib/admin/guardia";
 import { supabaseUrl } from "@/lib/supabase/env";
 import type { EstadoAccionAdmin } from "@/lib/admin/acciones";
 import type { Session } from "@supabase/supabase-js";
+import { correoInstitucional } from "@/lib/auth/institucional";
 
 /** URL de la Edge Function (proyecto Supabase; sin secretos en el paquete). */
 const URL_FUNCION = `${supabaseUrl()}/functions/v1/crear-usuario`;
@@ -131,6 +132,7 @@ export async function crearUsuarioPanel(
 
   // Validaciones de cliente-rápida (la función revalida TODO server-side).
   if (!datos.correo) return { error: "El correo es obligatorio." };
+  if (!correoInstitucional(datos.correo)) return {error:"Las cuentas nuevas requieren correo @upsjb.edu.pe."};
   if (datos.contrasena.length < 8) {
     return { error: "La contraseña debe tener al menos 8 caracteres." };
   }

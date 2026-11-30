@@ -195,11 +195,26 @@ export async function listarAmbientesDisponibles(): Promise<AmbienteDisponible[]
  * codigos_qr/ambientes directamente (RLS de 0007 solo cubre authenticated).
  * Devuelve la fila aunque esté deshabilitada (para la pantalla 410) con
  * disponible=false; si el código no existe devuelve null.
+ * 
+ * CORREGIDO: ahora diferencia entre error de infraestructura y código inválido.
  */
 export async function resolverQrPublico(codigo: string): Promise<UbicacionQR | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("resolver_qr_publico", { p_codigo: codigo });
-  if (error) throw new Error(`No se pudo resolver el QR: ${error.message}`);
+  if (error) {
+    // Diferenciar errores críticos del usuario final vs problemas técnicos
+    const msg = error.message.toLowerCase();
+    if (msg.includes("connection") || msg.includes("timeout") || msg.includes("network")) {
+      // Problema de infraestructura - mostrar mensaje con retry
+      throw new Error(`INFRA_ERR: No se pudo conectar al servidor para validar el código ${codigo}`);
+    }
+    if (msg.includes("undefined") || msg.includes("does not exist")) {
+      // RPC no desplegada - error de configuración
+      throw new Error(`CONFIG_ERR: Servicio de verificación no disponible. Contacte al administrador.`);
+    }
+    // Error general de consulta
+    throw new Error(`No se pudo completar la consulta para el código ${codigo}. Verifique su conexión.`);
+  }
   return (data?.[0] as UbicacionQR | undefined) ?? null;
 }
 

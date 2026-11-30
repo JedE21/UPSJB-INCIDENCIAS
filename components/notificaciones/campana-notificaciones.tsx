@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bell, BellOff, CloudOff } from "lucide-react";
 import { useNotificacionesRealtime, type EstadoRealtime } from "@/lib/notificaciones/realtime";
 import { cn } from "@/lib/utils";
+import type { AppContext } from "@/lib/navigation";
 
 const ETIQUETA_ESTADO: Record<EstadoRealtime, string> = {
   conectando: "Conectando a tiempo real…",
@@ -12,19 +13,37 @@ const ETIQUETA_ESTADO: Record<EstadoRealtime, string> = {
   error: "Error de conexión en tiempo real (reintentando)",
 };
 
+/** Determina la ruta de notificaciones según el contexto del panel. */
+function notificacionRuta(contexto: AppContext): string {
+  switch (contexto) {
+    case "admin":
+      return "/admin/notificaciones";
+    case "tecnico":
+      return "/tecnico/notificaciones";
+    case "coordinador":
+      return "/coordinador/notificaciones";
+    case "usuario":
+      return "/notificaciones";
+    default:
+      return "/notificaciones";
+  }
+}
+
 /**
  * Campana de notificaciones del header (FASE 9).
  * El badge usa el contador realtime (INSERT/UPDATE de la fila propia vía RLS).
  * Si el canal cae, se muestra un icono de desconexión — la app sigue
  * funcionando con la última carga de servidor (degradación elegante).
+ * @param contexto - el contexto del panel actual (admin, tecnico, coordinador, usuario)
  */
-export function CampanaNotificaciones() {
+export function CampanaNotificaciones({ contexto = "usuario" }: { contexto?: AppContext }) {
   const { noLeidas, estado } = useNotificacionesRealtime();
+  const rutaNotificaciones = notificacionRuta(contexto);
 
   return (
     <span className="relative inline-flex items-center" title={ETIQUETA_ESTADO[estado]}>
       <Link
-        href="/notificaciones"
+        href={rutaNotificaciones}
         aria-label={
           noLeidas > 0
             ? `Notificaciones: ${noLeidas} sin leer`

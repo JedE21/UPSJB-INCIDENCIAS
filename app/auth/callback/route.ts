@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { homeDeRoles } from "@/lib/auth/roles";
 
 /**
  * /auth/callback · SIR-UPSJB
@@ -20,7 +19,7 @@ export async function GET(request: NextRequest) {
 
   if (!codigo) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = tipo === "recuperacion" ? "/restablecer" : "/login";
     url.search = "?error=enlace-invalido";
     return NextResponse.redirect(url);
   }
@@ -42,16 +41,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Post-login genérico: redirigir al panel del rol de mayor jerarquía.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const roles = Array.isArray(user?.app_metadata?.roles)
-    ? (user!.app_metadata.roles as string[])
-    : [];
-
+  // Todo enlace de acceso vuelve a la verificación institucional.
   const url = request.nextUrl.clone();
-  url.pathname = homeDeRoles(roles);
+  url.pathname = "/verificar";
   url.search = "";
   return NextResponse.redirect(url);
 }

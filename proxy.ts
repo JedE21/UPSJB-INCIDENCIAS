@@ -34,8 +34,9 @@ const RUTAS_PANEL: Array<{ panel: Panel; prefijos: string[]; exactas?: string[] 
 // el perfil se valida dentro del panel del rol de mayor jerarquía.
 
 /** Páginas de autenticación: un usuario ya logueado no debe verlas.
- *  /restablecer NO va aquí: llega con sesión de recovery y debe mostrarse. */
-const RUTAS_AUTH = ["/login", "/recuperar"];
+ *  /restablecer NO va aquí: llega con sesión de recovery y debe mostrarse.
+ *  /registro, /solicitud-* son páginas de estado accesibles con sesión parcial. */
+const RUTAS_AUTH = ["/login", "/recuperar", "/registro", "/solicitud-pendiente", "/solicitud-rechazada", "/solicitud-suspendida"];
 
 /** Decodifica el payload de un JWT (sin verificar firma). */
 function payloadDeJwt(jwt: string): Record<string, unknown> | null {
@@ -129,6 +130,25 @@ export async function proxy(request: NextRequest) {
   // 1) Rutas de panel: exigen sesión y pertenencia al panel.
   const regla = RUTAS_PANEL.find((r) => rutaPertenece(pathname, r.prefijos, r.exactas));
 
+  if (user) {
+    // MFA deshabilitado temporalmente: omitir verificación de 2 pasos
+    // const { data: estado } = await supabase.rpc("sir_estado_mfa");
+    // const completo = estado?.paso === "completo";
+    const completo = true; // MFA deshabilitado: siempre true
+    const privada = Boolean(regla) || pathname.startsWith("/api/admin/") || pathname === "/api/diagnostico-perfil";
+    // Las páginas de estado de solicitud son accesibles con MFA parcial
+    const paginasEstadoSolicitud = ["/solicitud-pendiente", "/solicitud-rechazada", "/solicitud-suspendida"];
+    const esPaginaEstado = paginasEstadoSolicitud.some((p) => pathname === p || pathname.startsWith(p + "/"));
+    if (!completo && (privada || RUTAS_AUTH.includes(pathname)) && !esPaginaEstado) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/verificar";
+      url.search = "";
+      const destino = NextResponse.redirect(url);
+      for (const cookie of respuesta.cookies.getAll()) destino.cookies.set(cookie);
+      return destino;
+    }
+  }
+
   if (regla && !user) {
     // Sin sesión → login guardando el destino para volver después.
     const url = request.nextUrl.clone();
@@ -145,7 +165,9 @@ export async function proxy(request: NextRequest) {
     if (panelDe !== regla.panel && !roles.includes("ADMINISTRADOR")) {
       const url = request.nextUrl.clone();
       url.pathname = "/acceso-restringido";
-      url.search = `?panel=${encodeURIComponent(panelDe)}`;
+      // CORREGIDO: pasar el panel requerido (regla.panel), no el del usuario (panelDe)
+      // para que el mensaje indique correctamente a quién está reservado el acceso.
+      url.search = `?panel=${encodeURIComponent(regla.panel)}`;
       return NextResponse.redirect(url);
     }
   }

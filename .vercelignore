@@ -1,0 +1,11 @@
+claves_temporales_tmp.txt
+login_tmp.cjs
+*.env
+.env*
+.freebuff
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md
+.playwright-mcp/
+documentacion/
+docs/capturas-*/

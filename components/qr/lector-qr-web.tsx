@@ -62,9 +62,9 @@ const ETIQUETA_ESTADO: Record<EstadoLector["tipo"], string> = {
 /** Paleta del indicador superior (identidad UPSJB). */
 const CLASE_ESTADO: Record<EstadoLector["tipo"], string> = {
   apagado: "border-white/10 bg-white/5 text-[#9C8A8A]",
-  iniciando: "border-[#FF3936]/40 bg-[#FF3936]/10 text-[#FF7673]",
-  activo: "border-[#FF3936]/45 bg-[#FF3936]/15 text-[#FF7673]",
-  error: "border-destructive/40 bg-destructive/10 text-[#FF7673]",
+  iniciando: "border-primary/40 bg-primary/10 text-[#ff7a92]",
+  activo: "border-primary/45 bg-primary/15 text-[#ff7a92]",
+  error: "border-destructive/40 bg-destructive/10 text-[#ff7a92]",
 };
 
 export function LectorQrWeb() {
@@ -218,10 +218,10 @@ export function LectorQrWeb() {
   const activo = estado.tipo === "activo" || estado.tipo === "iniciando";
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card/80 shadow-[0_24px_70px_-30px_rgb(255_57_54/45%)] backdrop-blur">
+    <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card/80 shadow-[0_24px_70px_-30px_rgb(255_10_65/45%)] backdrop-blur">
       {/* Canto superior neón (lenguaje del mockup) */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF3936]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
         aria-hidden
       />
 
@@ -234,10 +234,10 @@ export function LectorQrWeb() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={estado.tipo}
-            initial={prefiereMenosMovimiento ? false : { opacity: 0, y: -4 }}
+            initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: prefiereMenosMovimiento ? 0 : 0.18 }}
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${CLASE_ESTADO[estado.tipo]}`}
           >
             {estado.tipo === "activo" || estado.tipo === "iniciando" ? (
@@ -276,43 +276,41 @@ export function LectorQrWeb() {
             <div className="pointer-events-none absolute inset-0" aria-hidden>
               <div className="absolute inset-0 rounded-2xl shadow-[inset_0_0_90px_24px_rgb(10_6_6/60%)]" />
               {/* Esquinas alineadas al cuadrado REAL de decodificación (70% central). */}
-              <span className="esquina-qr absolute left-[15%] top-[15%] size-12 rounded-tl-2xl border-l-[3px] border-t-[3px] border-[#FF3936]" />
-              <span className="esquina-qr absolute right-[15%] top-[15%] size-12 rounded-tr-2xl border-r-[3px] border-t-[3px] border-[#FF3936] [animation-delay:0.4s]" />
-              <span className="esquina-qr absolute bottom-[15%] left-[15%] size-12 rounded-bl-2xl border-b-[3px] border-l-[3px] border-[#FF3936] [animation-delay:0.8s]" />
-              <span className="esquina-qr absolute bottom-[15%] right-[15%] size-12 rounded-br-2xl border-b-[3px] border-r-[3px] border-[#FF3936] [animation-delay:1.2s]" />
+              <span className="esquina-qr absolute left-[15%] top-[15%] size-12 rounded-tl-2xl border-l-[3px] border-t-[3px] border-primary" />
+              <span className="esquina-qr absolute right-[15%] top-[15%] size-12 rounded-tr-2xl border-r-[3px] border-t-[3px] border-primary [animation-delay:0.4s]" />
+              <span className="esquina-qr absolute bottom-[15%] left-[15%] size-12 rounded-bl-2xl border-b-[3px] border-l-[3px] border-primary [animation-delay:0.8s]" />
+              <span className="esquina-qr absolute bottom-[15%] right-[15%] size-12 rounded-br-2xl border-b-[3px] border-r-[3px] border-primary [animation-delay:1.2s]" />
               {estado.tipo === "activo" && !prefiereMenosMovimiento && (
                 <div className="absolute inset-x-[15%] top-1/2 h-px">
                   {/* Barrido principal + estela difuminada (mockup) */}
-                  <span className="lector-scanline absolute inset-x-0 top-0 block h-0.5 rounded-full bg-gradient-to-r from-transparent via-[#FF3936] to-transparent" />
-                  <span className="lector-scanline absolute inset-x-0 top-0 block h-3 rounded-full bg-gradient-to-r from-transparent via-[#FF3936]/25 to-transparent blur-md" />
+                  <span className="lector-scanline absolute inset-x-0 top-0 block h-0.5 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent" />
+                  <span className="lector-scanline absolute inset-x-0 top-0 block h-3 rounded-full bg-gradient-to-r from-transparent via-primary/25 to-transparent blur-md" />
                 </div>
               )}
-              <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF3936]/70 shadow-[0_0_12px_2px_rgb(255_57_54/50%)]" />
+              <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/70 shadow-[0_0_12px_2px_rgb(255_10_65/50%)]" />
             </div>
           )}
 
           {/* Estados superpuestos */}
           <AnimatePresence mode="wait">
             {estado.tipo === "apagado" && (
-              <motion.div
+              // Estado inicial: sin animación de entrada. Es el primer pintado y
+              // animarlo con Framer bajo prefers-reduced-motion producía un
+              // desajuste de hidratación (servidor con opacity 0, cliente sin
+              // estilo). El halo y el pulso siguen viniendo de CSS.
+              <div
                 key="apagado"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
                 className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center"
               >
-                <motion.span
-                  initial={prefiereMenosMovimiento ? false : { scale: 0.85, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                  className="relative flex size-16 items-center justify-center rounded-2xl border border-[#FF3936]/40 bg-gradient-to-b from-[#FF3936]/20 to-[#FF3936]/5 shadow-[0_0_40px_-10px_rgb(255_57_54/60%)]"
+                <span
+                  className="relative flex size-16 items-center justify-center rounded-2xl border border-primary/40 bg-gradient-to-b from-primary/20 to-primary/5 shadow-[0_0_40px_-10px_rgb(255_10_65/60%)]"
                 >
-                  <Camera className="size-7 text-[#FF7673]" aria-hidden />
+                  <Camera className="size-7 text-[#ff7a92]" aria-hidden />
                   <span
-                    className="halo-respira absolute -inset-1.5 rounded-[1.25rem] border border-[#FF3936]/20"
+                    className="halo-respira absolute -inset-1.5 rounded-[1.25rem] border border-primary/20"
                     aria-hidden
                   />
-                </motion.span>
+                </span>
 
                 <div className="space-y-1">
                   <p className="text-sm font-semibold text-[#F3ECEC]">Escáner de QR institucional</p>
@@ -321,14 +319,14 @@ export function LectorQrWeb() {
                   </p>
                 </div>
 
-                <motion.div
-                  whileHover={prefiereMenosMovimiento ? undefined : { scale: 1.03 }}
-                  whileTap={prefiereMenosMovimiento ? undefined : { scale: 0.97 }}
-                >
+                {/* Gestos estables en SSR y cliente (sin ramificar por la
+                    preferencia de movimiento: framer añade tabindex según los
+                    gestos y eso rompía la hidratación). */}
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Button
                     onClick={abrirCamara}
                     size="lg"
-                    className="btn-brillo rounded-xl shadow-[0_12px_32px_-12px_rgb(255_57_54/70%)]"
+                    className="btn-brillo rounded-xl shadow-[0_12px_32px_-12px_rgb(255_10_65/70%)]"
                   >
                     <ScanLine className="size-4" aria-hidden />
                     Abrir cámara y escanear
@@ -339,7 +337,7 @@ export function LectorQrWeb() {
                   <ShieldCheck className="size-3" aria-hidden />
                   Se solicitará permiso de cámara
                 </p>
-              </motion.div>
+              </div>
             )}
 
             {estado.tipo === "iniciando" && (
@@ -351,12 +349,12 @@ export function LectorQrWeb() {
                 className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0A0606]/55 text-[#EBE5E5] backdrop-blur-[2px]"
               >
                 <span className="relative flex size-14 items-center justify-center">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-[#FF3936]/20" aria-hidden />
-                  <Loader2 className="size-7 animate-spin text-[#FF3936]" aria-hidden />
+                  <span className="absolute inset-0 animate-ping rounded-full bg-primary/20" aria-hidden />
+                  <Loader2 className="size-7 animate-spin text-primary" aria-hidden />
                 </span>
                 <p className="text-sm font-medium">Encendiendo cámara…</p>
                 <div className="h-1 w-44 overflow-hidden rounded-full bg-white/10" aria-hidden>
-                  <span className="barra-progreso block h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FF3936] to-transparent" />
+                  <span className="barra-progreso block h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent" />
                 </div>
                 <p className="text-[11px] text-[#9C8A8A]">Revisa el aviso de permiso de tu navegador</p>
               </motion.div>
@@ -378,7 +376,7 @@ export function LectorQrWeb() {
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2 }}
                     className={`live-dot flex items-center gap-1.5 text-xs font-medium ${
-                      avisoAjeno ? "text-[#F3ECEC]" : "text-[#FF7673]"
+                      avisoAjeno ? "text-[#F3ECEC]" : "text-[#ff7a92]"
                     }`}
                   >
                     {avisoAjeno ? "QR ajeno · apunta al QR del ambiente" : "Buscando código…"}
@@ -408,7 +406,7 @@ export function LectorQrWeb() {
                 className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0A0606]/70 px-6 text-center backdrop-blur-[2px]"
               >
                 <span className="flex size-14 items-center justify-center rounded-2xl border border-destructive/40 bg-destructive/15">
-                  <CameraOff className="size-7 text-[#FF7673]" aria-hidden />
+                  <CameraOff className="size-7 text-[#ff7a92]" aria-hidden />
                 </span>
                 <p className="text-sm font-semibold text-[#F3ECEC]">{estado.titulo}</p>
                 <p className="max-w-xs text-xs leading-relaxed text-[#9C8A8A]">{estado.detalle}</p>
