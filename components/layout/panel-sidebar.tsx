@@ -88,9 +88,7 @@ export function PanelSidebar({
             SIR
           </span>
         ) : (
-          <span className="shrink-0 rounded-lg bg-white px-2 py-1.5 shadow-sm shadow-black/30">
-            <LogoUpsjb className="h-6" />
-          </span>
+          <LogoUpsjb className="h-7 w-auto shrink-0" />
         )}
         {!colapsado ? (
           <div className="min-w-0 flex-1">

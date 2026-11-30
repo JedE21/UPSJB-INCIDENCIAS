@@ -97,9 +97,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           {/* Marca */}
           <div className="flex flex-col gap-4">
-            <span className="self-start rounded-lg bg-white px-3 py-2 shadow-sm shadow-black/20">
-              <LogoUpsjb className="h-8 w-auto" />
-            </span>
+            <LogoUpsjb className="h-10 w-auto self-start" />
             <p className="font-tecnica text-xs uppercase tracking-widest text-primary">
               {siteConfig.name} · {siteConfig.title}
             </p>

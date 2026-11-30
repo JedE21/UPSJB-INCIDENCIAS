@@ -136,9 +136,9 @@ export default async function HomePage() {
               <Link
                 href="/"
                 aria-label="Universidad Privada San Juan Bautista"
-                className="rounded-xl bg-white px-3 py-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/80%)] ring-1 ring-white/25"
+                className="rounded-xl transition-opacity hover:opacity-85"
               >
-                <LogoUpsjb className="h-7" />
+                <LogoUpsjb className="h-9" />
               </Link>
               <span className="h-8 w-px bg-white/15" aria-hidden />
               <p className="text-[11px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-white/70">

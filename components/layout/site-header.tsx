@@ -26,9 +26,7 @@ export function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-seguro sm:gap-4">
         <Link href="/" className="flex items-center gap-2" aria-label="Inicio">
-          <span className="rounded-md bg-white px-2 py-1.5 shadow-sm shadow-black/20">
-            <LogoUpsjb className="h-6 sm:h-7" />
-          </span>
+          <LogoUpsjb className="h-7 w-auto sm:h-8" />
           <span className="sr-only">
             {siteConfig.name} — {siteConfig.institution}
           </span>

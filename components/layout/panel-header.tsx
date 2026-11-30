@@ -81,9 +81,7 @@ export function PanelHeader({
           <span className="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-card transition-colors group-hover:border-primary/40">
             <ArrowLeft className="size-4" aria-hidden />
           </span>
-          <span className="rounded-md bg-white px-2 py-1 shadow-sm shadow-black/30 lg:hidden">
-            <LogoUpsjb className="h-5" />
-          </span>
+          <LogoUpsjb className="h-6 w-auto lg:hidden" />
         </Link>
 
         <span aria-hidden className="hidden h-5 w-px bg-white/10 lg:block" />
