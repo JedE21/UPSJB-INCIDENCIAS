@@ -32,12 +32,22 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
-          deno-version: v2.x
+          # Versión fijada: v2.x cambiaba entre ejecuciones y hacía el chequeo
+          # dependiente de la release del día.
+          deno-version: v2.9.6
+
+      - name: Cache de módulos Deno
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/deno
+          key: deno-${{ runner.os }}-${{ hashFiles('deno.lock') }}
+          restore-keys: deno-${{ runner.os }}-
 
       - name: Edge security checks
         run: |
-          deno check supabase/functions/seguridad-institucional/index.ts supabase/functions/crear-usuario/index.ts
-          deno test --allow-env --allow-net supabase/functions/tests/seguridad_test.ts
+          # --frozen: falla si el lockfile no cubre exactamente las dependencias.
+          deno check --frozen supabase/functions/seguridad-institucional/index.ts supabase/functions/crear-usuario/index.ts
+          deno test --frozen --allow-env --allow-net supabase/functions/tests/seguridad_test.ts
 
       - name: Build
         run: npm run build
