@@ -167,7 +167,7 @@ CRUD con datos reales, ni Realtime con dos navegadores. Ver §E.
 | Sidebar compacto | Playwright | ✅ 76 px, 15 tooltips | capturas `panel-compacto-*` | 1280 y 1024 |
 | Drawer móvil | Playwright | ✅ dentro del viewport | capturas `panel-drawer-*` | 768 y 390 |
 | Smoke local | Playwright, 390×844 | ✅ 10/10, 0 errores | salida local | Incluye `/registro`, `/recuperar`, `/r/...`, `/admin`, `/tecnico/dashboard` |
-| CI de GitHub Actions | workflow `CI` | ✅ success | run #14 falló; run posterior verde | Fallo inicial por `deno.lock` desactualizado; corregido en `dceed13` |
+| CI de GitHub Actions | workflow `CI` | ✅ success | run final sobre `2b91e26` | Falló dos veces por el chequeo Edge; corregido fijando Deno 2.9.6, caché y `--frozen` |
 | Smoke de producción | Playwright, 1440 y 390 | ✅ 16/16, 0 errores | <https://sir-upsjb.online/> | 8 rutas públicas × 2 anchos, sin overflow ni consola |
 | Redirect de rutas protegidas | proxy + layouts | ✅ 307 a login | producción | `/admin`, `/tecnico/dashboard`, `/mis-incidencias` |
 | Entrega real de OTP | — | ❌ No verificada | — | Bloqueada por el correo integrado de Supabase |
@@ -238,19 +238,22 @@ utilizable.
 | Rama | `main` |
 | Repositorio de publicación | `JedE21/UPSJB-INCIDENCIAS` (remoto `jede21`, rama seguida por `main`) |
 | Commit de correcciones | `8d9d34b` — 157 archivos |
-| Commit de CI | `dceed13` — sincronización de `deno.lock` |
-| Push | ✅ `c8bfa44..8d9d34b` y `8d9d34b..dceed13` sin errores |
-| CI de GitHub Actions | ✅ `build: completed / success` sobre `dceed13` |
-| Build de Vercel | ✅ estado `Vercel: success` sobre `dceed13`; dominio sirviendo HTTP 200 |
+| Commits de CI | `dceed13` (lockfile) y `2b91e26` (Deno fijado + frozen) |
+| Push | ✅ `c8bfa44..8d9d34b`, `8d9d34b..dceed13`, `f960ee4..2b91e26` sin errores |
+| CI de GitHub Actions | ✅ `build: completed / success` sobre `2b91e26` |
+| Build de Vercel | ✅ estado `Vercel: success` sobre `2b91e26`; dominio sirviendo HTTP 200 |
 | URL de producción | <https://sir-upsjb.online/> |
 | URL heredada | <https://sir-upsjb.vercel.app/> |
 
 **Incidente de CI resuelto:** el primer run (#14) falló en el paso *Edge security
-checks* porque `deno.lock` se había generado antes de añadir `@playwright/test` y
-Deno lo consideró desactualizado en el entorno limpio de CI. Se regeneró el
-lockfile con `deno check` (sin cambios de código), se publicó en `dceed13` y el
-workflow volvió a ejecutarse hasta `success`. El build de aplicación y las 53
-pruebas ya habían pasado en ese mismo run.
+checks*. Se detectó que `deno.lock` se había generado antes de añadir
+`@playwright/test` y se regeneró (`dceed13`), pero el fallo reapareció de forma
+intermitente en un commit que solo tocaba documentación. El chequeo Edge pasaba
+localmente con caché limpia y `--frozen`, por lo que el problema era la versión
+flotante `v2.x` de Deno y la resolución de módulos remotos en el runner. Se fijó
+**Deno 2.9.6**, se añadió caché de módulos y se ejecutan `deno check` y
+`deno test` con `--frozen` (`2b91e26`). El workflow quedó en `success`. El build
+de aplicación y las 53 pruebas ya habían pasado en todos los runs.
 
 **Smoke de producción (30/11/2026):** 8 rutas públicas en 1440×900 y 390×844,
 todas HTTP 200, sin desbordamiento horizontal y sin errores de consola. Las rutas
