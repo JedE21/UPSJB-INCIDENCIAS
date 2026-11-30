@@ -166,8 +166,10 @@ CRUD con datos reales, ni Realtime con dos navegadores. Ver §E.
 | Desbordamiento horizontal | Playwright | ✅ 0 px | mismo JSON | Documento y viewport |
 | Sidebar compacto | Playwright | ✅ 76 px, 15 tooltips | capturas `panel-compacto-*` | 1280 y 1024 |
 | Drawer móvil | Playwright | ✅ dentro del viewport | capturas `panel-drawer-*` | 768 y 390 |
-| Smoke de rutas | Playwright, 390×844 | ✅ 10/10, 0 errores | salida local | Incluye `/registro`, `/recuperar`, `/r/...`, `/admin`, `/tecnico/dashboard` |
-| Redirect de rutas protegidas | proxy + layouts | ✅ 307 a login | comprobación local | Sin sesión no se renderiza el panel |
+| Smoke local | Playwright, 390×844 | ✅ 10/10, 0 errores | salida local | Incluye `/registro`, `/recuperar`, `/r/...`, `/admin`, `/tecnico/dashboard` |
+| CI de GitHub Actions | workflow `CI` | ✅ success | run #14 falló; run posterior verde | Fallo inicial por `deno.lock` desactualizado; corregido en `dceed13` |
+| Smoke de producción | Playwright, 1440 y 390 | ✅ 16/16, 0 errores | <https://sir-upsjb.online/> | 8 rutas públicas × 2 anchos, sin overflow ni consola |
+| Redirect de rutas protegidas | proxy + layouts | ✅ 307 a login | producción | `/admin`, `/tecnico/dashboard`, `/mis-incidencias` |
 | Entrega real de OTP | — | ❌ No verificada | — | Bloqueada por el correo integrado de Supabase |
 | Paneles con cuentas reales | — | ❌ No ejecutado | — | Sin credenciales válidas por rol |
 
@@ -235,15 +237,26 @@ utilizable.
 |---|---|
 | Rama | `main` |
 | Repositorio de publicación | `JedE21/UPSJB-INCIDENCIAS` (remoto `jede21`, rama seguida por `main`) |
-| Commit | _Pendiente de registrar al cierre de este informe_ |
-| Push | _Pendiente_ |
-| Build de Vercel | _Pendiente de verificación_ |
+| Commit de correcciones | `8d9d34b` — 157 archivos |
+| Commit de CI | `dceed13` — sincronización de `deno.lock` |
+| Push | ✅ `c8bfa44..8d9d34b` y `8d9d34b..dceed13` sin errores |
+| CI de GitHub Actions | ✅ `build: completed / success` sobre `dceed13` |
+| Build de Vercel | ✅ estado `Vercel: success` sobre `dceed13`; dominio sirviendo HTTP 200 |
 | URL de producción | <https://sir-upsjb.online/> |
 | URL heredada | <https://sir-upsjb.vercel.app/> |
 
-Los detalles definitivos (hash, resultado del push, estado del despliegue y smoke
-de producción) se completan al finalizar la publicación, en la sección F de la
-versión actualizada de este informe.
+**Incidente de CI resuelto:** el primer run (#14) falló en el paso *Edge security
+checks* porque `deno.lock` se había generado antes de añadir `@playwright/test` y
+Deno lo consideró desactualizado en el entorno limpio de CI. Se regeneró el
+lockfile con `deno check` (sin cambios de código), se publicó en `dceed13` y el
+workflow volvió a ejecutarse hasta `success`. El build de aplicación y las 53
+pruebas ya habían pasado en ese mismo run.
+
+**Smoke de producción (30/11/2026):** 8 rutas públicas en 1440×900 y 390×844,
+todas HTTP 200, sin desbordamiento horizontal y sin errores de consola. Las rutas
+`/admin`, `/tecnico/dashboard` y `/mis-incidencias` responden 307 hacia
+`/login?siguiente=…` sin sesión. El commit que contiene esta versión actualizada
+del informe se publica a continuación sobre la misma rama.
 
 ### Condiciones de publicación
 
