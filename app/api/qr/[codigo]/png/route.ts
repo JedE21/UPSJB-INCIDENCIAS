@@ -1,14 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { qrPng, urlDeQr } from "@/lib/qr/qr";
+import { contenidoQr, qrPng } from "@/lib/qr/qr";
 
 /**
  * GET /api/qr/[codigo]/png — imagen PNG del QR (descarga/impresión).
- * El PNG se genera en servidor con la librería encapsulada en lib/qr/qr.ts;
- * el contenido es la URL estable /r/<codigo>. Cacheable 1 año (el contenido
- * de un código nunca cambia; si se rota, cambia el código).
+ *
+ * El PNG se genera en servidor con la librería encapsulada en lib/qr/qr.ts. El
+ * contenido codificado es la URL ABSOLUTA del dominio definitivo
+ * (`https://sir-upsjb.online` + /r/<codigo>): `origenDeQr` descarta el alias
+ * legado `*.vercel.app`, que ya no es un destino reportable.
+ *
+ * Cacheable 1 año: el contenido de un código no cambia (si se rota, cambia el
+ * código). El panel añade `?v=<firma del dominio>` a la URL de la imagen, así
+ * que al cambiar de dominio la imagen cacheada con el enlace viejo se descarta
+ * sola.
  */
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ codigo: string }> }
 ) {
   const { codigo: codigoParam } = await params;
@@ -19,12 +26,9 @@ export async function GET(
     return NextResponse.json({ error: "Código inválido." }, { status: 400 });
   }
 
-  // Origen absoluto: prioriza dominio desplegado; fallback al host de la petición.
-  const origen =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    `${_request.nextUrl.protocol}//${_request.nextUrl.host}`;
-
-  const png = await qrPng(`${origen}${urlDeQr(codigo)}`);
+  const png = await qrPng(
+    contenidoQr(codigo, `${request.nextUrl.protocol}//${request.nextUrl.host}`)
+  );
 
   return new NextResponse(png as unknown as BodyInit, {
     headers: {

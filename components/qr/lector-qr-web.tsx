@@ -28,7 +28,7 @@ const CODIGO_REGEX = /^([A-Z0-9]+-)+[0-9]{4}$/;
 /**
  * Extrae el código institucional del contenido decodificado:
  *  · Acepta el código crudo          → PAB-B-P4-LAB-B401-0001
- *  · Acepta la URL impresa en el QR  → https://sir-upsjb.vercel.app/r/PAB-B-P4-LAB-B401-0001
+ *  · Acepta la URL impresa en el QR  → https://sir-upsjb.online/r/PAB-B-P4-LAB-B401-0001
  * Cualquier otro contenido (QRs ajenos) retorna null y se ignora.
  */
 const extraerCodigoInstitucional = (texto: string): string | null => {

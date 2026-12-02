@@ -141,6 +141,72 @@ prueba("QR vacío → rechazado", () => {
   assert.ok(!CODIGO_QR_REGEX.test(""));
 });
 
+/* Origen codificado en los QR (lib/site.ts + lib/qr/qr.ts). */
+const DOMINIO_SITIO = "https://sir-upsjb.online";
+const RE_HOST_LEGADO = /\.vercel\.app$/i;
+
+function esHostLegado(valor) {
+  try {
+    return RE_HOST_LEGADO.test(new URL(valor).hostname);
+  } catch {
+    return true;
+  }
+}
+
+function origenDeQr(siteUrl, origenPeticion) {
+  const norm = (v) => v.trim().replace(/\/+$/, "");
+  const configurado = siteUrl ? norm(siteUrl) : "";
+  const peticion = origenPeticion ? norm(origenPeticion) : "";
+  if (configurado && !esHostLegado(configurado)) return configurado;
+  if (peticion && !esHostLegado(peticion)) return peticion;
+  return DOMINIO_SITIO;
+}
+
+function urlDeQr(codigo) {
+  return `/r/${encodeURIComponent(codigo)}`;
+}
+
+prueba("QR codifica el dominio definitivo cuando NEXT_PUBLIC_SITE_URL es .online", () => {
+  const origen = origenDeQr("https://sir-upsjb.online", "https://sir-upsjb.online");
+  assert.equal(`${origen}${urlDeQr("ICA-B-B4-LAB-B401-0001")}`, "https://sir-upsjb.online/r/ICA-B-B4-LAB-B401-0001");
+});
+
+prueba("QR NUNCA usa el alias legado *.vercel.app (aunque esté en la variable)", () => {
+  const origen = origenDeQr("https://sir-upsjb.vercel.app", "https://sir-upsjb-jede21s-projects.vercel.app");
+  assert.equal(origen, DOMINIO_SITIO);
+  assert.ok(!origen.includes("vercel.app"));
+});
+
+prueba("Sin variable y petición en el dominio propio → se usa el host de la petición", () => {
+  assert.equal(origenDeQr("", "https://sir-upsjb.online"), "https://sir-upsjb.online");
+});
+
+prueba("Desarrollo local: se conserva localhost para poder escanear y probar", () => {
+  assert.equal(origenDeQr("", "http://localhost:3000"), "http://localhost:3000");
+});
+
+prueba("Origen con barra final no produce doble barra en el QR", () => {
+  assert.equal(origenDeQr("https://sir-upsjb.online/", ""), "https://sir-upsjb.online");
+});
+
+prueba("Variable vacía o basura → dominio definitivo (ningún QR queda muerto)", () => {
+  assert.equal(origenDeQr("", ""), DOMINIO_SITIO);
+  assert.equal(origenDeQr("   ", ""), DOMINIO_SITIO);
+  assert.equal(origenDeQr("no-es-una-url", ""), DOMINIO_SITIO);
+});
+
+prueba("El lector acepta el código crudo y la URL .online impresa", () => {
+  const extraer = (texto) => {
+    const desdeUrl = /\/r\/([A-Za-z0-9-]+)\/?(?:[?#].*)?$/i.exec(texto.trim())?.[1];
+    const candidata = (desdeUrl ?? texto.trim()).toUpperCase();
+    return CODIGO_QR_REGEX.test(candidata) ? candidata : null;
+  };
+  assert.equal(extraer("https://sir-upsjb.online/r/ICA-B-B4-LAB-B401-0001"), "ICA-B-B4-LAB-B401-0001");
+  assert.equal(extraer("ICA-B-B4-LAB-B401-0001"), "ICA-B-B4-LAB-B401-0001");
+  assert.equal(extraer("https://sir-upsjb.vercel.app/r/ICA-B-B4-LAB-B401-0001"), "ICA-B-B4-LAB-B401-0001");
+  assert.equal(extraer("https://otro-sitio.example/x/ABC-0001"), null);
+});
+
 /* ============================================================================
    2. CÓDIGO DE INCIDENCIA (seguimiento)
    ========================================================================== */

@@ -48,10 +48,28 @@ function EstadoQrChip({ activo }: { activo: boolean }) {
   );
 }
 
-/** Tabla + acciones del panel QR. También renderiza la zona de impresión. */
-export function TablaQr({ filas }: { filas: FilaQR[] }) {
+/**
+ * Tabla + acciones del panel QR. También renderiza la zona de impresión.
+ *
+ * `firmaDominioQr` se añade como `?v=` a las imágenes: el PNG se cachea 1 año,
+ * así que la firma del dominio codificado es lo que descarta la imagen vieja
+ * (con el enlace `*.vercel.app`) cuando el dominio cambia.
+ */
+export function TablaQr({
+  filas,
+  firmaDominioQr,
+  dominioQr,
+}: {
+  filas: FilaQR[];
+  firmaDominioQr: string;
+  dominioQr: string;
+}) {
   const router = useRouter();
   const { toast } = useToast();
+
+  /** URL del PNG del QR (con la versión del dominio codificado). */
+  const urlPng = (codigo: string) =>
+    `/api/qr/${encodeURIComponent(codigo)}/png?v=${encodeURIComponent(firmaDominioQr)}`;
 
   const [busqueda, setBusqueda] = React.useState("");
   const [estadoFiltro, setEstadoFiltro] = React.useState("todos");
@@ -207,7 +225,7 @@ export function TablaQr({ filas }: { filas: FilaQR[] }) {
                         aria-label={`Descargar QR ${f.codigo}`}
                         title="Descargar PNG"
                       >
-                        <a href={`/api/qr/${encodeURIComponent(f.codigo)}/png`} download={`${f.codigo}.png`}>
+                        <a href={urlPng(f.codigo)} download={`${f.codigo}.png`}>
                           <Download aria-hidden />
                         </a>
                       </Button>
@@ -248,13 +266,13 @@ export function TablaQr({ filas }: { filas: FilaQR[] }) {
         open={previewCodigo !== null}
         onClose={() => setPreviewCodigo(null)}
         title={`QR ${previewCodigo ?? ""}`}
-        description="Contenido: la URL estable de reporte. Descarga o imprime esta imagen para colocarla en el ambiente."
+        description={`Contenido: https://${dominioQr}/r/${previewCodigo ?? ""}. Descarga o imprime esta imagen para colocarla en el ambiente.`}
       >
         {previewCodigo ? (
           <div className="flex flex-col items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/api/qr/${encodeURIComponent(previewCodigo)}/png`}
+              src={urlPng(previewCodigo)}
               alt={`Código QR ${previewCodigo}`}
               width={280}
               height={280}
@@ -262,7 +280,7 @@ export function TablaQr({ filas }: { filas: FilaQR[] }) {
             />
             <p className="font-mono text-sm">{previewCodigo}</p>
             <Button asChild variant="outline">
-              <a href={`/api/qr/${encodeURIComponent(previewCodigo)}/png`} download={`${previewCodigo}.png`}>
+              <a href={urlPng(previewCodigo)} download={`${previewCodigo}.png`}>
                 <Download aria-hidden />
                 Descargar PNG
               </a>
@@ -333,7 +351,7 @@ export function TablaQr({ filas }: { filas: FilaQR[] }) {
               <p className="mb-2 text-xs">Escanea el código con la cámara de tu teléfono</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`/api/qr/${encodeURIComponent(f.codigo)}/png`}
+                src={urlPng(f.codigo)}
                 alt={`Código QR ${f.codigo}`}
                 width={200}
                 height={200}

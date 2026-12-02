@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { urlSitio } from "@/lib/site";
 
 /**
  * SITEMAP (Fase 14 — SEO): únicamente páginas públicas de contenido general.
  * Sin parámetros (evita indexar seguimientos individuales) y sin rutas
- * privadas. La URL canónica sale de NEXT_PUBLIC_SITE_URL si está definida.
+ * privadas. La URL canónica sale de `urlSitio()`: el dominio definitivo del
+ * sistema, nunca el alias heredado `*.vercel.app`.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  const base = urlSitio();
   const ahora = new Date();
 
   const rutas: Array<{ path: string; prioridad: number; cambio: "monthly" | "yearly" }> = [

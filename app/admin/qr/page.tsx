@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { FormularioCrearQr } from "@/components/qr/formulario-crear-qr";
 import { TablaQr } from "@/components/qr/tabla-qr";
 import { listarQr, listarAmbientesDisponibles } from "@/lib/qr/datos";
+import { dominioDeQr, versionDeQr } from "@/lib/qr/qr";
 
 export const metadata: Metadata = { title: "Códigos QR — Admin" };
 
@@ -20,12 +21,13 @@ export default async function AdminQrPage() {
       <PageHeader
         icon={QrCode}
         title="Códigos QR"
-        description="Crea, asocia, imprime y rota los códigos QR de los ambientes. Cada QR lleva a la URL estable /r/<codigo>."
+        description="Crea, asocia, imprime y rota los códigos QR de los ambientes. Cada QR codifica la URL /r/<codigo> del dominio vigente de SIR-UPSJB."
       />
 
       <FormularioCrearQr ambientes={disponibles} />
 
-      <TablaQr filas={filas} />
+      {/* `?v=` invalida el PNG cacheado cuando cambia el dominio codificado. */}
+      <TablaQr filas={filas} firmaDominioQr={versionDeQr()} dominioQr={dominioDeQr()} />
     </div>
   );
 }

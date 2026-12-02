@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, urlSitio } from "@/lib/site";
 import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  metadataBase: new URL(urlSitio()),
   title: {
     default: `${siteConfig.name} · ${siteConfig.title}`,
     template: `%s · ${siteConfig.name}`,
